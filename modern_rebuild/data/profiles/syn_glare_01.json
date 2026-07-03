@@ -1,0 +1,285 @@
+{
+  "sample_id": "syn_glare_01",
+  "profile_id": "syn_glare_01_profile",
+  "video_path": "data/samples/syn_glare_01.mp4",
+  "resolution": {
+    "width": 960,
+    "height": 540
+  },
+  "roi_policy": {
+    "type": "trapezoid",
+    "points_normalized": {
+      "bottom_left": [
+        0.08,
+        0.95
+      ],
+      "bottom_right": [
+        0.95,
+        0.95
+      ],
+      "top_left": [
+        0.42,
+        0.58
+      ],
+      "top_right": [
+        0.58,
+        0.58
+      ]
+    }
+  },
+  "expected_geometry": {
+    "lane_width_bottom_px_range": [
+      500,
+      540
+    ],
+    "vanishing_y_px_range": [
+      200,
+      320
+    ]
+  },
+  "golden_evaluation": {
+    "y_anchors_normalized": {
+      "bottom": 0.92,
+      "mid": 0.76,
+      "top": 0.6
+    },
+    "tolerance": {
+      "x_ratio": 0.03,
+      "min_px": 18,
+      "max_px": 35,
+      "top_relaxed_multiplier": 1.5
+    }
+  },
+  "usable_clip": {
+    "start_frame": 0,
+    "end_frame": 239,
+    "start_time_sec": 0.0,
+    "end_time_sec": 7.966667,
+    "reason": "Generated synthetic clip is fully usable."
+  },
+  "case_interval": {
+    "start_frame": 60,
+    "end_frame": 180,
+    "start_time_sec": 2.0,
+    "end_time_sec": 6.0,
+    "reason": "Synthetic case interval for dazzle_or_glare."
+  },
+  "golden_sampling": {
+    "strategy": "hybrid",
+    "uniform_count": 5,
+    "case_focused_count": 5,
+    "case_focused_rule": "uniform_within_case_interval"
+  },
+  "golden_frames": [
+    {
+      "frame_index": 0,
+      "timestamp_sec": 0.0,
+      "sampling_type": "uniform",
+      "primary_case": "dazzle_or_glare",
+      "scene_tags": [
+        "dazzle_or_glare",
+        "clear_lane_visible"
+      ],
+      "left_lane": {
+        "bottom_x": 220,
+        "mid_x": 307,
+        "top_x": 393
+      },
+      "right_lane": {
+        "bottom_x": 740,
+        "mid_x": 653,
+        "top_x": 567
+      },
+      "notes": "Synthetic dazzle_or_glare frame generated from deterministic geometry; rendered visibility left=True right=True."
+    },
+    {
+      "frame_index": 60,
+      "timestamp_sec": 2.0,
+      "sampling_type": "uniform",
+      "primary_case": "dazzle_or_glare",
+      "scene_tags": [
+        "dazzle_or_glare",
+        "clear_lane_visible"
+      ],
+      "left_lane": {
+        "bottom_x": 220,
+        "mid_x": 307,
+        "top_x": 393
+      },
+      "right_lane": {
+        "bottom_x": 740,
+        "mid_x": 653,
+        "top_x": 567
+      },
+      "notes": "Synthetic dazzle_or_glare frame generated from deterministic geometry; rendered visibility left=True right=True."
+    },
+    {
+      "frame_index": 120,
+      "timestamp_sec": 4.0,
+      "sampling_type": "uniform",
+      "primary_case": "dazzle_or_glare",
+      "scene_tags": [
+        "dazzle_or_glare",
+        "clear_lane_visible"
+      ],
+      "left_lane": {
+        "bottom_x": 220,
+        "mid_x": 307,
+        "top_x": 393
+      },
+      "right_lane": {
+        "bottom_x": 740,
+        "mid_x": 653,
+        "top_x": 567
+      },
+      "notes": "Synthetic dazzle_or_glare frame generated from deterministic geometry; rendered visibility left=True right=True."
+    },
+    {
+      "frame_index": 179,
+      "timestamp_sec": 5.966667,
+      "sampling_type": "uniform",
+      "primary_case": "dazzle_or_glare",
+      "scene_tags": [
+        "dazzle_or_glare",
+        "clear_lane_visible"
+      ],
+      "left_lane": {
+        "bottom_x": 220,
+        "mid_x": 307,
+        "top_x": 393
+      },
+      "right_lane": {
+        "bottom_x": 740,
+        "mid_x": 653,
+        "top_x": 567
+      },
+      "notes": "Synthetic dazzle_or_glare frame generated from deterministic geometry; rendered visibility left=True right=True."
+    },
+    {
+      "frame_index": 239,
+      "timestamp_sec": 7.966667,
+      "sampling_type": "uniform",
+      "primary_case": "dazzle_or_glare",
+      "scene_tags": [
+        "dazzle_or_glare",
+        "clear_lane_visible"
+      ],
+      "left_lane": {
+        "bottom_x": 220,
+        "mid_x": 307,
+        "top_x": 393
+      },
+      "right_lane": {
+        "bottom_x": 740,
+        "mid_x": 653,
+        "top_x": 567
+      },
+      "notes": "Synthetic dazzle_or_glare frame generated from deterministic geometry; rendered visibility left=True right=True."
+    },
+    {
+      "frame_index": 60,
+      "timestamp_sec": 2.0,
+      "sampling_type": "case_focused",
+      "primary_case": "dazzle_or_glare",
+      "scene_tags": [
+        "dazzle_or_glare",
+        "clear_lane_visible"
+      ],
+      "left_lane": {
+        "bottom_x": 220,
+        "mid_x": 307,
+        "top_x": 393
+      },
+      "right_lane": {
+        "bottom_x": 740,
+        "mid_x": 653,
+        "top_x": 567
+      },
+      "notes": "Synthetic dazzle_or_glare frame generated from deterministic geometry; rendered visibility left=True right=True."
+    },
+    {
+      "frame_index": 90,
+      "timestamp_sec": 3.0,
+      "sampling_type": "case_focused",
+      "primary_case": "dazzle_or_glare",
+      "scene_tags": [
+        "dazzle_or_glare",
+        "clear_lane_visible"
+      ],
+      "left_lane": {
+        "bottom_x": 220,
+        "mid_x": 307,
+        "top_x": 393
+      },
+      "right_lane": {
+        "bottom_x": 740,
+        "mid_x": 653,
+        "top_x": 567
+      },
+      "notes": "Synthetic dazzle_or_glare frame generated from deterministic geometry; rendered visibility left=True right=True."
+    },
+    {
+      "frame_index": 120,
+      "timestamp_sec": 4.0,
+      "sampling_type": "case_focused",
+      "primary_case": "dazzle_or_glare",
+      "scene_tags": [
+        "dazzle_or_glare",
+        "clear_lane_visible"
+      ],
+      "left_lane": {
+        "bottom_x": 220,
+        "mid_x": 307,
+        "top_x": 393
+      },
+      "right_lane": {
+        "bottom_x": 740,
+        "mid_x": 653,
+        "top_x": 567
+      },
+      "notes": "Synthetic dazzle_or_glare frame generated from deterministic geometry; rendered visibility left=True right=True."
+    },
+    {
+      "frame_index": 150,
+      "timestamp_sec": 5.0,
+      "sampling_type": "case_focused",
+      "primary_case": "dazzle_or_glare",
+      "scene_tags": [
+        "dazzle_or_glare",
+        "clear_lane_visible"
+      ],
+      "left_lane": {
+        "bottom_x": 220,
+        "mid_x": 307,
+        "top_x": 393
+      },
+      "right_lane": {
+        "bottom_x": 740,
+        "mid_x": 653,
+        "top_x": 567
+      },
+      "notes": "Synthetic dazzle_or_glare frame generated from deterministic geometry; rendered visibility left=True right=True."
+    },
+    {
+      "frame_index": 180,
+      "timestamp_sec": 6.0,
+      "sampling_type": "case_focused",
+      "primary_case": "dazzle_or_glare",
+      "scene_tags": [
+        "dazzle_or_glare",
+        "clear_lane_visible"
+      ],
+      "left_lane": {
+        "bottom_x": 220,
+        "mid_x": 307,
+        "top_x": 393
+      },
+      "right_lane": {
+        "bottom_x": 740,
+        "mid_x": 653,
+        "top_x": 567
+      },
+      "notes": "Synthetic dazzle_or_glare frame generated from deterministic geometry; rendered visibility left=True right=True."
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "sample_id": "syn_urban_02",
+  "profile_id": "syn_urban_02_profile",
+  "video_path": "data/samples/syn_urban_02.mp4",
+  "resolution": {
+    "width": 960,
+    "height": 540
+  },
+  "roi_policy": {
+    "type": "trapezoid",
+    "points_normalized": {
+      "bottom_left": [
+        0.08,
+        0.95
+      ],
+      "bottom_right": [
+        0.95,
+        0.95
+      ],
+      "top_left": [
+        0.42,
+        0.58
+      ],
+      "top_right": [
+        0.58,
+        0.58
+      ]
+    }
+  },
+  "expected_geometry": {
+    "lane_width_bottom_px_range": [
+      470,
+      520
+    ],
+    "vanishing_y_px_range": [
+      200,
+      320
+    ]
+  },
+  "golden_evaluation": {
+    "y_anchors_normalized": {
+      "bottom": 0.92,
+      "mid": 0.76,
+      "top": 0.6
+    },
+    "tolerance": {
+      "x_ratio": 0.03,
+      "min_px": 18,
+      "max_px": 35,
+      "top_relaxed_multiplier": 1.5
+    }
+  },
+  "usable_clip": {
+    "start_frame": 0,
+    "end_frame": 239,
+    "start_time_sec": 0.0,
+    "end_time_sec": 7.966667,
+    "reason": "Generated synthetic clip is fully usable."
+  },
+  "case_interval": {
+    "start_frame": 60,
+    "end_frame": 180,
+    "start_time_sec": 2.0,
+    "end_time_sec": 6.0,
+    "reason": "Synthetic case interval for urban_complex."
+  },
+  "golden_sampling": {
+    "strategy": "hybrid",
+    "uniform_count": 5,
+    "case_focused_count": 5,
+    "case_focused_rule": "uniform_within_case_interval"
+  },
+  "golden_frames": [
+    {
+      "frame_index": 0,
+      "timestamp_sec": 0.0,
+      "sampling_type": "uniform",
+      "primary_case": "urban_complex",
+      "scene_tags": [
+        "urban_complex",
+        "clear_lane_visible"
+      ],
+      "left_lane": {
+        "bottom_x": 237,
+        "mid_x": 319,
+        "top_x": 407
+      },
+      "right_lane": {
+        "bottom_x": 727,
+        "mid_x": 644,
+        "top_x": 557
+      },
+      "notes": "Synthetic urban_complex frame generated from deterministic geometry; rendered visibility left=True right=True."
+    },
+    {
+      "frame_index": 60,
+      "timestamp_sec": 2.0,
+      "sampling_type": "uniform",
+      "primary_case": "urban_complex",
+      "scene_tags": [
+        "urban_complex",
+        "clear_lane_visible"
+      ],
+      "left_lane": {
+        "bottom_x": 231,
+        "mid_x": 314,
+        "top_x": 401
+      },
+      "right_lane": {
+        "bottom_x": 722,
+        "mid_x": 639,
+        "top_x": 551
+      },
+      "notes": "Synthetic urban_complex frame generated from deterministic geometry; rendered visibility left=True right=True."
+    },
+    {
+      "frame_index": 120,
+      "timestamp_sec": 4.0,
+      "sampling_type": "uniform",
+      "primary_case": "urban_complex",
+      "scene_tags": [
+        "urban_complex",
+        "clear_lane_visible"
+      ],
+      "left_lane": {
+        "bottom_x": 233,
+        "mid_x": 316,
+        "top_x": 403
+      },
+      "right_lane": {
+        "bottom_x": 723,
+        "mid_x": 641,
+        "top_x": 553
+      },
+      "notes": "Synthetic urban_complex frame generated from deterministic geometry; rendered visibility left=True right=True."
+    },
+    {
+      "frame_index": 179,
+      "timestamp_sec": 5.966667,
+      "sampling_type": "uniform",
+      "primary_case": "urban_complex",
+      "scene_tags": [
+        "urban_complex",
+        "clear_lane_visible"
+      ],
+      "left_lane": {
+        "bottom_x": 238,
+        "mid_x": 321,
+        "top_x": 409
+      },
+      "right_lane": {
+        "bottom_x": 729,
+        "mid_x": 646,
+        "top_x": 559
+      },
+      "notes": "Synthetic urban_complex frame generated from deterministic geometry; rendered visibility left=True right=True."
+    },
+    {
+      "frame_index": 239,
+      "timestamp_sec": 7.966667,
+      "sampling_type": "uniform",
+      "primary_case": "urban_complex",
+      "scene_tags": [
+        "urban_complex",
+        "clear_lane_visible"
+      ],
+      "left_lane": {
+        "bottom_x": 237,
+        "mid_x": 319,
+        "top_x": 407
+      },
+      "right_lane": {
+        "bottom_x": 727,
+        "mid_x": 644,
+        "top_x": 557
+      },
+      "notes": "Synthetic urban_complex frame generated from deterministic geometry; rendered visibility left=True right=True."
+    },
+    {
+      "frame_index": 60,
+      "timestamp_sec": 2.0,
+      "sampling_type": "case_focused",
+      "primary_case": "urban_complex",
+      "scene_tags": [
+        "urban_complex",
+        "clear_lane_visible"
+      ],
+      "left_lane": {
+        "bottom_x": 231,
+        "mid_x": 314,
+        "top_x": 401
+      },
+      "right_lane": {
+        "bottom_x": 722,
+        "mid_x": 639,
+        "top_x": 551
+      },
+      "notes": "Synthetic urban_complex frame generated from deterministic geometry; rendered visibility left=True right=True."
+    },
+    {
+      "frame_index": 90,
+      "timestamp_sec": 3.0,
+      "sampling_type": "case_focused",
+      "primary_case": "urban_complex",
+      "scene_tags": [
+        "urban_complex",
+        "clear_lane_visible"
+      ],
+      "left_lane": {
+        "bottom_x": 231,
+        "mid_x": 314,
+        "top_x": 401
+      },
+      "right_lane": {
+        "bottom_x": 721,
+        "mid_x": 639,
+        "top_x": 551
+      },
+      "notes": "Synthetic urban_complex frame generated from deterministic geometry; rendered visibility left=True right=True."
+    },
+    {
+      "frame_index": 120,
+      "timestamp_sec": 4.0,
+      "sampling_type": "case_focused",
+      "primary_case": "urban_complex",
+      "scene_tags": [
+        "urban_complex",
+        "clear_lane_visible"
+      ],
+      "left_lane": {
+        "bottom_x": 233,
+        "mid_x": 316,
+        "top_x": 403
+      },
+      "right_lane": {
+        "bottom_x": 723,
+        "mid_x": 641,
+        "top_x": 553
+      },
+      "notes": "Synthetic urban_complex frame generated from deterministic geometry; rendered visibility left=True right=True."
+    },
+    {
+      "frame_index": 150,
+      "timestamp_sec": 5.0,
+      "sampling_type": "case_focused",
+      "primary_case": "urban_complex",
+      "scene_tags": [
+        "urban_complex",
+        "clear_lane_visible"
+      ],
+      "left_lane": {
+        "bottom_x": 236,
+        "mid_x": 319,
+        "top_x": 406
+      },
+      "right_lane": {
+        "bottom_x": 727,
+        "mid_x": 644,
+        "top_x": 556
+      },
+      "notes": "Synthetic urban_complex frame generated from deterministic geometry; rendered visibility left=True right=True."
+    },
+    {
+      "frame_index": 180,
+      "timestamp_sec": 6.0,
+      "sampling_type": "case_focused",
+      "primary_case": "urban_complex",
+      "scene_tags": [
+        "urban_complex",
+        "clear_lane_visible"
+      ],
+      "left_lane": {
+        "bottom_x": 238,
+        "mid_x": 321,
+        "top_x": 409
+      },
+      "right_lane": {
+        "bottom_x": 729,
+        "mid_x": 646,
+        "top_x": 559
+      },
+      "notes": "Synthetic urban_complex frame generated from deterministic geometry; rendered visibility left=True right=True."
+    }
+  ]
+}

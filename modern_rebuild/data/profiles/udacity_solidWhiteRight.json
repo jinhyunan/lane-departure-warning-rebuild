@@ -1,0 +1,157 @@
+{
+  "sample_id": "udacity_solidWhiteRight",
+  "profile_id": "udacity_solidWhiteRight_profile",
+  "video_path": "data/samples/udacity_solidWhiteRight.mp4",
+  "resolution": {
+    "width": 960,
+    "height": 540
+  },
+  "roi_policy": {
+    "type": "trapezoid",
+    "points_normalized": {
+      "bottom_left": [0.08, 0.95],
+      "bottom_right": [0.95, 0.95],
+      "top_left": [0.42, 0.58],
+      "top_right": [0.58, 0.58]
+    }
+  },
+  "expected_geometry": {
+    "lane_width_bottom_px_range": [280, 620],
+    "vanishing_y_px_range": [250, 340]
+  },
+  "golden_evaluation": {
+    "y_anchors_normalized": {
+      "bottom": 0.92,
+      "mid": 0.76,
+      "top": 0.60
+    },
+    "tolerance": {
+      "x_ratio": 0.03,
+      "min_px": 18,
+      "max_px": 35,
+      "top_relaxed_multiplier": 1.5
+    }
+  },
+  "usable_clip": {
+    "start_frame": 0,
+    "end_frame": 220,
+    "start_time_sec": 0.0,
+    "end_time_sec": 7.34,
+    "reason": "Full public Udacity solidWhiteRight clip is usable for legacy comparison."
+  },
+  "case_interval": {
+    "start_frame": 35,
+    "end_frame": 185,
+    "start_time_sec": 1.17,
+    "end_time_sec": 6.17,
+    "reason": "Right ego-lane marking is visible while road edge and shoulder cues can distract."
+  },
+  "golden_sampling": {
+    "strategy": "hybrid",
+    "uniform_count": 5,
+    "case_focused_count": 5,
+    "case_focused_rule": "uniform_within_case_interval"
+  },
+  "golden_frames": [
+    {
+      "frame_index": 0,
+      "timestamp_sec": 0.0,
+      "sampling_type": "uniform",
+      "primary_case": "legacy_anchor",
+      "scene_tags": ["clear_lane_visible", "legacy_anchor"],
+      "left_lane": {"bottom_x": 210, "mid_x": 360, "top_x": 500},
+      "right_lane": {"bottom_x": 815, "mid_x": 660, "top_x": 545},
+      "notes": "Initial straight-road anchor label."
+    },
+    {
+      "frame_index": 55,
+      "timestamp_sec": 1.835,
+      "sampling_type": "uniform",
+      "primary_case": "legacy_anchor",
+      "scene_tags": ["clear_lane_visible", "legacy_anchor"],
+      "left_lane": {"bottom_x": 212, "mid_x": 362, "top_x": 501},
+      "right_lane": {"bottom_x": 814, "mid_x": 659, "top_x": 545},
+      "notes": "Uniform sample."
+    },
+    {
+      "frame_index": 110,
+      "timestamp_sec": 3.67,
+      "sampling_type": "uniform",
+      "primary_case": "legacy_anchor",
+      "scene_tags": ["clear_lane_visible", "right_road_edge_distractor", "legacy_anchor"],
+      "left_lane": {"bottom_x": 213, "mid_x": 363, "top_x": 502},
+      "right_lane": {"bottom_x": 812, "mid_x": 657, "top_x": 544},
+      "notes": "Uniform sample with right road-edge distractor pressure."
+    },
+    {
+      "frame_index": 165,
+      "timestamp_sec": 5.505,
+      "sampling_type": "uniform",
+      "primary_case": "legacy_anchor",
+      "scene_tags": ["clear_lane_visible", "legacy_anchor"],
+      "left_lane": {"bottom_x": 215, "mid_x": 365, "top_x": 503},
+      "right_lane": {"bottom_x": 810, "mid_x": 655, "top_x": 543},
+      "notes": "Uniform sample."
+    },
+    {
+      "frame_index": 220,
+      "timestamp_sec": 7.34,
+      "sampling_type": "uniform",
+      "primary_case": "legacy_anchor",
+      "scene_tags": ["clear_lane_visible", "legacy_anchor"],
+      "left_lane": {"bottom_x": 216, "mid_x": 366, "top_x": 504},
+      "right_lane": {"bottom_x": 808, "mid_x": 653, "top_x": 542},
+      "notes": "Final uniform sample."
+    },
+    {
+      "frame_index": 35,
+      "timestamp_sec": 1.17,
+      "sampling_type": "case_focused",
+      "primary_case": "legacy_anchor",
+      "scene_tags": ["clear_lane_visible", "right_road_edge_distractor", "legacy_anchor"],
+      "left_lane": {"bottom_x": 211, "mid_x": 361, "top_x": 500},
+      "right_lane": {"bottom_x": 815, "mid_x": 660, "top_x": 545},
+      "notes": "Case-focused right-lane visibility sample."
+    },
+    {
+      "frame_index": 73,
+      "timestamp_sec": 2.42,
+      "sampling_type": "case_focused",
+      "primary_case": "legacy_anchor",
+      "scene_tags": ["clear_lane_visible", "right_road_edge_distractor", "legacy_anchor"],
+      "left_lane": {"bottom_x": 212, "mid_x": 362, "top_x": 501},
+      "right_lane": {"bottom_x": 814, "mid_x": 659, "top_x": 545},
+      "notes": "Case-focused right-lane visibility sample."
+    },
+    {
+      "frame_index": 110,
+      "timestamp_sec": 3.67,
+      "sampling_type": "case_focused",
+      "primary_case": "legacy_anchor",
+      "scene_tags": ["clear_lane_visible", "right_road_edge_distractor", "legacy_anchor"],
+      "left_lane": {"bottom_x": 213, "mid_x": 363, "top_x": 502},
+      "right_lane": {"bottom_x": 812, "mid_x": 657, "top_x": 544},
+      "notes": "Case-focused center sample."
+    },
+    {
+      "frame_index": 148,
+      "timestamp_sec": 4.92,
+      "sampling_type": "case_focused",
+      "primary_case": "legacy_anchor",
+      "scene_tags": ["clear_lane_visible", "right_road_edge_distractor", "legacy_anchor"],
+      "left_lane": {"bottom_x": 214, "mid_x": 364, "top_x": 502},
+      "right_lane": {"bottom_x": 811, "mid_x": 656, "top_x": 543},
+      "notes": "Case-focused right-lane visibility sample."
+    },
+    {
+      "frame_index": 185,
+      "timestamp_sec": 6.17,
+      "sampling_type": "case_focused",
+      "primary_case": "legacy_anchor",
+      "scene_tags": ["clear_lane_visible", "right_road_edge_distractor", "legacy_anchor"],
+      "left_lane": {"bottom_x": 215, "mid_x": 365, "top_x": 503},
+      "right_lane": {"bottom_x": 810, "mid_x": 655, "top_x": 543},
+      "notes": "Case-focused final sample."
+    }
+  ]
+}

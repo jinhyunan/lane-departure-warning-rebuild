@@ -1,0 +1,196 @@
+# Modern Rebuild
+
+This folder is the workspace for the modernized classical CV lane detection track.
+
+The preserved restoration lives in `../legacy_rebuild/`. This folder must not mutate that baseline.
+Phase 1 modernizes the detector by making input assumptions explicit before detector tuning starts.
+The first implemented slice is the benchmark foundation:
+
+- `data/sources.csv`: 20-sample case-first benchmark registry,
+- `data/synthetic_sources.csv`: 20-sample deterministic generated benchmark registry,
+- `data/profiles/*.json`: profile-bound ROI, intervals, golden anchors, and golden frames,
+- `src/ldw_modern/source_registry.py`: source matrix validation,
+- `src/ldw_modern/profile_schema.py`: JSON profile schema,
+- `src/ldw_modern/golden_schema.py`: golden tolerance and strict/usable/fail evaluation helpers,
+- `src/ldw_modern/evaluation_schema.py`: SQLite evidence schema,
+- `src/ldw_modern/ml_adapter.py`: ML lane-point output adapter into the same detection contract,
+- `src/ldw_modern/ml_lane_regressor.py`: lightweight learned lane regressor and JSON model IO,
+- `scripts/prepare_samples.py`: acquisition lifecycle status CLI.
+- `scripts/generate_synthetic_benchmark.py`: local generation for publishable comparison inputs.
+- `scripts/train_ml_lane_regressor.py`: deterministic ML regressor training from generated samples.
+- `scripts/generate_comparison_video.py`: four-panel video evidence generation.
+- `scripts/summarize_comparison_metrics.py`: tracked portfolio table from ignored local metrics.
+
+The detector work comes next and replaces infinite Hough-line selection with segment-first lane
+evidence:
+
+- input profile with ROI policy, expected geometry, and 10 golden frames,
+- trapezoid ROI selected from the profile,
+- `cv2.HoughLinesP` line segment candidates,
+- segment ranking by geometry, length, temporal consistency, and color/brightness support,
+- robust fit per lane side,
+- fallback mirroring only when real segment support is missing,
+- regression metrics against the profile-bound golden frames.
+
+## Why The Data Contract Comes First
+
+A fixed ROI can look correct on one camera setup and fail on another. This rebuild therefore records
+ROI assumptions, usable clip intervals, case intervals, and golden labels per sample profile. The
+detector is evaluated against those profile-bound labels rather than tuned only by visual overlay.
+
+The 20-video registry is case-first, not random:
+
+- clear baseline,
+- straight highway,
+- curve,
+- shadow,
+- night or low light,
+- dazzle or glare,
+- weak or missing lane line,
+- road-edge distractor,
+- urban complexity,
+- legacy comparison anchor.
+
+Raw video files are local inputs only. The public dataset registry records real benchmark families
+without redistributing their videos. The synthetic registry and `syn_*.json` profiles are tracked so
+comparison clips can be regenerated locally under `data/samples/` without committing MP4 files.
+Weak or missing-line cases keep golden lane geometry for fallback/control evaluation, while
+frame-level `scene_tags` identify when a rendered lane marking is absent.
+
+## Setup
+
+```bash
+cd modern_rebuild
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -e ".[dev,detector]"
+```
+
+## Verify
+
+```bash
+python -m pytest -q
+ruff check .
+python scripts/prepare_samples.py check --sources data/sources.csv --db outputs/sample_status.sqlite
+python scripts/generate_synthetic_benchmark.py \
+  --samples-dir data/samples \
+  --profiles-dir data/profiles \
+  --manifest data/synthetic_sources.csv
+python scripts/train_ml_lane_regressor.py \
+  --samples-dir data/samples \
+  --profiles-dir data/profiles \
+  --out data/models/ml_lane_regressor.json
+python scripts/generate_comparison_video.py \
+  --input data/samples/syn_clear_01.mp4 \
+  --profile data/profiles/syn_clear_01.json \
+  --out outputs/comparison_syn_clear_01.mp4 \
+  --metrics outputs/comparison_syn_clear_01.csv \
+  --ml-model data/models/ml_lane_regressor.json \
+  --max-frames 30
+python scripts/summarize_comparison_metrics.py \
+  --metrics-dir outputs \
+  --out ../docs/portfolio/modern_comparison_metrics_snapshot.md
+```
+
+Current foundation verification:
+
+- `python -m pytest -q`: 70 passed.
+- `ruff check .`: all checks passed.
+- `prepare_samples check`: 20 registered samples currently report `needs_manual_download`.
+- `generate_synthetic_benchmark`: writes 20 ignored MP4 inputs plus 20 tracked `syn_*.json`
+  profiles and `data/synthetic_sources.csv`.
+- `train_ml_lane_regressor`: writes tracked `data/models/ml_lane_regressor.json`.
+- `generate_comparison_video`: writes ignored local MP4/CSV evidence with original, legacy, first
+  modern, and ML-backed improved modern panels.
+- `summarize_comparison_metrics`: writes a tracked Markdown snapshot under `docs/portfolio/`.
+
+## First Modern Detector
+
+The first modern detector is intentionally still classical CV. It uses:
+
+- profile-defined trapezoid ROI masking,
+- Canny edge extraction inside the ROI,
+- `cv2.HoughLinesP` line segments in full-frame coordinates,
+- side-aware segment scoring with profile golden-frame anchor alignment,
+- pair scoring to reject a right road-edge distractor when it violates expected lane width and
+  vanishing geometry,
+- grouped segment support for each selected lane fit,
+- explicit lane source labels: `detected`, `estimated`, `missing`.
+
+The detector tests cover a 960x540 synthetic frame with clear left/right lanes, a parallel
+right-road-edge distractor that must lose to the true right lane, and a one-lane frame where the
+missing side is labeled `estimated`. Estimated fallback contributes only to usable-state metrics,
+not detected-only success.
+
+## Improved Modern Control And Evaluation
+
+The improved modern layer turns frame-level lane fits into auditable control state:
+
+- alpha-beta filters for lane center and image-space heading proxy,
+- confidence accumulation with recovery, fallback, inconsistency, and dropout penalties,
+- `normal`, `caution`, `warning`, and `unknown` warning states with a two-frame high-risk gate,
+- golden-frame KPI aggregation that separates detected-only performance from usable-state
+  performance,
+- SQLite helpers for frame predictions, lane states, warning decisions, and summary metrics.
+
+This is the first point where the project becomes more than an overlay comparison: it can report
+whether a lane was geometrically correct, whether fallback was used, whether confidence dropped, and
+whether a warning decision came from a stable state.
+
+## Comparison Video Evidence
+
+The comparison runner builds four synchronized panels from the same input frame:
+
+- original input,
+- legacy restoration using `ldw_rebuild.pipeline.LdwPipeline`,
+- first modern segment-first detector,
+- improved modern control-state overlay with confidence and warning state.
+
+The generated videos and metrics CSVs live under `outputs/` and remain local evidence artifacts.
+
+## Metrics Table
+
+Raw benchmark videos are not committed, so the tracked repository table starts with the available
+implementation stages and is filled by regenerated evaluation outputs after local data acquisition.
+
+| Version | Sample | Golden Both-Lane Pass | Distractor Rejection | Usable State Pass | Wrong High Confidence | p95 ms/frame |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| legacy restoration | udacity_solidWhiteRight | not evaluated | not evaluated | not evaluated | not evaluated | not evaluated |
+| first modern classical CV | synthetic_profile_960x540 | covered by tests | covered by tests | covered by tests | 0 in test set | covered by tests |
+| improved modern control | synthetic_profile_960x540 | covered by tests | covered by tests | covered by tests | covered by tests | covered by tests |
+
+## Data Policy
+
+Tracked:
+
+- `data/sources.csv`
+- `data/synthetic_sources.csv`
+- `data/profiles/*.json`
+- tests and source code
+
+Ignored:
+
+- `data/samples/**`
+- `outputs/*.sqlite`
+- `outputs/*.csv`
+- `outputs/*.mp4`
+- `outputs/evidence_frames/raw/**`
+
+## ML Comparison Direction
+
+The first ML slice is deliberately lightweight and reproducible. `ml_lane_regressor.py` learns an
+affine correction from row-scan lane observations to profile anchor geometry, saves it as
+`data/models/ml_lane_regressor.json`, and feeds predictions through `ml_adapter.py` into the same
+`DetectionResult` contract used by classical evaluation.
+
+The improved modern detector applies this ML regressor on every frame, then uses a segment-agreement
+gate before accepting ML geometry. This is intentionally conservative: ML is visible in the metrics
+as `ml_used`, `ml_accepted`, and `ml_confidence`, while the gate prevents a weak model from silently
+degrading the classical baseline. A future UFLD/ONNX model can replace the lightweight regressor
+behind the same adapter.
+
+Design reference:
+
+- `../docs/superpowers/specs/2026-07-03-modern-classical-cv-design.md`
+- `../docs/superpowers/specs/2026-07-03-performance-control-evaluation-design.md`
+- `../docs/superpowers/specs/2026-07-03-stratified-benchmark-dataset-design.md`

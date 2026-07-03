@@ -1,0 +1,1566 @@
+Bachelor’s Thesis
+
+
+
+
+     Practical Lane Departure Warning Algorithm
+            Based on Lane Slope Estimation
+
+
+
+
+               School of Mechanical and Control Engineering
+                        Handong Global University
+
+                        Eun Hye Kim 20800132
+                        Seung Chan Na 20800194
+                        Jin Hyun Ahn    20800359
+
+
+
+
+                                    i
+Practical Lane Departure Warning Algorithm
+       Based on Lane Slope Estimation
+
+
+
+
+                  A Bachelor’s Thesis
+               Submitted to the School of
+         Mechanical and Control Engineering of
+              Handong Global University
+
+
+
+
+             Eun Hye Kim 20800132
+             Seung Chan Na 20800194
+             Jin Hyun Ahn       20800359
+
+
+
+
+                    December 2013
+
+
+
+
+                           ii
+This certifies that the bachelor’s thesis is approved.
+
+
+
+                      [signature]
+           ___________________________
+          Thesis Advisor: Ph.D. Won-Sang Ra
+
+                     [signature]
+           ___________________________
+       The Dean of Faculty: Ph.D. Won-Sang Ra
+
+
+
+
+School of Mechanical and Control Engineering
+         Handong Global University
+               December 2013
+
+
+
+
+                       iii
+                                 Extended Abstract
+       This paper suggests the lane departure warning (LDW) algorithm which can provide reliable
+lane detection performance under ever-changing real driving situations. In order to avoid heavy
+computational burden, a simple but practical LDW algorithm is devised based on the vanishing point
+estimation.
+       LDW system has been regarded as one of emerging issues in the field of next generation smart
+car because it can drastically enhance the safety for drivers and pedestrians from unwanted car
+accidents. Moreover, it is an essential technology in order to accomplish the autonomous driving of
+smart car in the near future. There have been many attempts to implement the LDW using vision
+sensor and/or laser scanner mounted on the car. The existing LDW algorithms adopt complicated data
+fusion methods in order to successfully detect the road lane. Although the previous methods open the
+horizon of the LDW, a few problems still remain to be solved; enhancing the ability to detect road
+lanes under real-driving conditions, estimating the precise time to lane crossing (TLC), implementing
+the LDW algorithm in real-time and so on.
+       To overcome the above mentioned limitations, in this thesis, we propose a practical way to
+improve the lane detection performance by estimating the lane slope from the image captured by a
+vision sensor. The proposed LDW algorithm is summarized in the following figure. Once the gray
+scale image of the road is obtained, the region of interest (ROI) which is suspected to contain the road
+lanes is selected in order to save the computational time. By applying Sobel mask, canny filter and
+Hough transform sequentially for the ROI image, one can obtain the noise suppressed edge image.
+Extracted lines from Hough transform need to be sifted by the slope information, and vanishing point
+can be calculated from selected lines. Afterwards, the algorithm adopts different steps to figure
+vanishing point or to predict the other lane depending on the number of detected lines. The slope of
+directing vector which is defined as a vector from the center of image baseline to the calculated
+vanishing point is determined. Examining the slope of directing vector, one can decide to make an
+alarm for lane departure warning. Since the false alarm rate of the proposed algorithm tends to depend
+on the accuracy of the calculated vanishing point, the fading memory filter is used to eliminate the
+abnormal vanishing point calculation errors caused by wrong detection of lanes. For its simple
+structure, the suggested LDW algorithm is adequate for real-time implementation on the cheap
+microprocessor. Through the experiments for the typical driving scenarios, the effectiveness of the
+proposed method is demonstrated.
+
+
+
+
+                                                   i
+그림 1. Processing of LDWS
+
+
+
+
+           ii
+                                                                목                                           차
+Extended Abstract ................................................................................................................................................ i
+
+I. 서               론 .............................................................................................................................................................. 1
+
+     가.LDWS 의 필요성 ......................................................................................................................................... 1
+
+     나.기존 LDW 알고리즘.................................................................................................................................. 3
+
+     다.제안된 LDW 알고리즘 ............................................................................................................................. 3
+
+II. 차선이탈 경보 알고리즘 ................................................................................................................................. 4
+
+     가.전처리 알고리즘 .......................................................................................................................................... 4
+
+          1.그레이 스케일 변환 ............................................................................................................................... 4
+
+          2.관심영역(ROI, Region Of Interest) 설정.................................................................................. 5
+
+          3.에지 추출 .................................................................................................................................................... 5
+
+          4.소벨 마스크 (Sobel Mask) ............................................................................................................... 6
+
+          5.캐니(Canny) 엣지 추출 ...................................................................................................................... 8
+
+     나.차선 기울기를 이용한 차선 인식 ......................................................................................................... 9
+
+     다.소실점을 이용한 차선 추정 ................................................................................................................. 11
+
+     라.차선이탈 경보 알고리즘 ........................................................................................................................ 13
+
+          1.추정된 차량 진행벡터의 기울기를 이용한 차선이탈 경보 .............................................. 13
+
+          2.차선 위치를 이용한 이탈경보알고리즘 ..................................................................................... 15
+
+          3.간헐적 차선 인식오류 보정 ............................................................................................................ 15
+
+III.       실험결과 ....................................................................................................................................................... 19
+
+IV.        결             론 ..................................................................................................................................................... 26
+
+V. 참고문헌.............................................................................................................................................................. 27
+
+부             록 ................................................................................................................................................................. 28
+
+     1. C coding ...................................................................................................................................................... 29
+
+     2. Window7 에서의 OpenCV 설치 및 설정 방법......................................................................... 39
+
+
+
+                                                                                       iii
+                        I. 서         론
+가. LDWS의 필요성
+
+     지능형 운송 시스템(Intelligent Transportation System: 이하 ITS)이란 향후
+미래에 교통 혼잡을 완화하고 도로의 안전을 개선하며 생산성을 향상 시키는 새로운
+전략이 가능하도록 한다. 이러한 ITS는 기존 교통체계의 구성 요소인 도로, 차량, 신호
+시스템에 전자, 제어, 통신 등의 첨단기술을 결합시켜 구성 요소들간에 유기적인 작용이
+가능한 교통체계 및 시스템이라 할 수 있다. ITS는 현재 발생되고 있는 전국적인
+교통사고, 도로교통 혼잡, 과다 물류비용 등의 여러 가지 교통과 관련 된 문제점에 대한
+획기적이고 새로운 대안으로서 향후에 ITS를 통한 교통과 관련된 문제 해결을 통한
+국가 사회의 안정성, 효율성, 편의성의 향상과 모든 국민 개개인에게 생활 수준의
+향상까지 기대되고 있다. 아울러 ITS에는 현재 개발되고 있는 다양한 첨단 기술들이
+복합적으로 결합되기 때문에 단순한 ITS만의 성장이 아닌 다른 여러 분야와의 동반
+성장이 가능하다. 그렇기 때문에 ITS에 대한 세계 각국과 글로벌 기업들의 관심도가
+급증하고 있으며, 이에 따른 막대한 자금의 투자와 끊임없는 개발을 통한 눈부신 발전이
+이루어지고 있다. [1]
+     현재 국내에서는 ITS를 첨단교통관리시스템(Advanced Traffic Management
+Systems: ATMS), 첨단교통정보시스템(Advanced Traveler Information Systems:
+ATIS), 첨단대중교통시스템(Advanced Public Transportation Systems: APTS),
+첨단차량/도로시스템(Advanced Vehicle & Highway Systems: AVHS), 첨단화물
+운송시스템(Commercial Vehicle Operations: CVO)의 5개 분야로 구분하여 관리하고
+있다. 최근에는 이러한 5가지 분야 중에서도 AVHS 분야의 중요성이 대두되고 있는데,
+이는 지능형 스마트 차량의 개발이 급속도로 이루어지고 있기 때문이다. 주행 편의성,
+안정성, 효율성 향상을 목표로 하여 기존의 차량에 IT 기술이 접목된 초기 지능형
+스마트 차량이 이미 출시되었으며, 계속해서 글로벌 자동차 기업들과 일부 국가에서는
+국가 차원에서 기존 차량의 개념을 넘어선 새로운 개념의 지능형 스마트 차량을
+개발하고자 막대한 양의 자본과 인력을 투입하고 있다. 결과적으로 ITS와 관련된 기반
+기술들의 발전이 가속화 되면서 ITS 자체의 발전도 가속화 되며, 궁극적으로 이루고자
+하는 인간친화형 자율주행 자동차의 실현이 멀지 않은 미래에 가능할 것으로 예상된다.
+[1, 2]
+
+
+
+                               1
+    이러한 흐름 속에서 특별하게 본 논문에서 다루고자 하는 차선이탈방지시스템
+(Lane   Departure   Warning   System:    이하   LDWS)은   지능형    스마트   차량의
+안전부문에서 중요한 부분을 담당하고 있다. 교통과 관련된 문제에서 특별히 사고로
+인한 인명과 재산 피해를 줄이는 방법으로 사고 자체가 일어나지 않도록 미리 예방하는
+방법과 사고가 일어났을 경우 피해를 최소화하는 방법이 존재하는데, 현재 기술 개발의
+동향은 전자에 더 초점을 맞추고 있으며 LDWS의 경우 전자에 속한다. 하지만 ITS를
+통해 궁극적으로 이루고자 하는 인간친화형 자율주행 자동차에 현재의 LDWS 기술을
+적용시키기에는 어려운 점이 많다. 특정한 환경이나 국가가 아닌 다양한 색상의 도로나
+차선을 인식 할 수 있을 뿐만 아니라 각종 형태의 교통 상황에 대한 높은 신뢰성을 갖는
+검출이 가능한 알고리즘의 개발이 필요한 상황이다. [2]
+    그래서 본 논문은 LDWS의 기존 알고리즘을 분석하여 현재 기존 알고리즘의
+한계점인 환경적 영향 하에서의 차선 인식의 강인함의 문제와 정확한 차선이탈시점 예측,
+여러 가지 도로 형태에 따른 인식률의 차이, 이러한 알고리즘을 구현하기 위해서 필요한
+고사양 하드웨어 필요성의 문제점에 초점을 맞추어, 일상에서 사용되는 하드웨어를 통한
+임의의     동적인    환경     영향      하에서도      강인한   차선인식을    바탕으로    보다   정확한
+차선이탈시점을 예측할 수 있는 알고리즘을 제시하고자 한다.
+    본 논문의 구성은 다음과 같다. 1절에서는 기존의 LDWS 알고리즘에 대한 분석과
+이를 바탕으로 본 논문에서 제안하고자 하는 LDWS 알고리즘에 대해 소개한다. 그리고
+2절에서는 이미지 센서를 통해 입력된 영상의 전처리 과정과 ROI 선정 방식에 대해서
+기술하고, 3절에서는 Hough 변환을 통한 차선인식방법에 대해서 기술한다. 4절에서는
+소실점을 통한 차선예측방법에 대해서 기술하고, 5절에서는 앞에서 기술한 내용을
+바탕으로 임의의 동적인 환경 영향 하에서도 강인한 차선인식을 바탕으로 보다 정확한
+차선이탈시점을 예측할 수 있는 알고리즘을 제시한다. 끝으로 본 논문에서 제안한
+알고리즘을 증명하기 위해 실제로 동적인 도로 환경을 대상으로 한 LDWS 실험
+결과들을 제시한다.
+
+
+
+
+                                        2
+나. 기존 LDW 알고리즘
+
+    현재 ITS에 적용되는 LDWS는 이미지 센서를 이용한 비전기반 시스템으로 다양한
+비전처리 알고리즘을 통한 LDWS의 개발이 가능하기 때문에 가장 보편적으로 사용되고
+있다. 비전기반 시스템의 LDWS 알고리즘은 이미지 센서를 통한 입력영상으로부터
+비전처리 알고리즘을 사용하여 특정정보를 추출하고, Parametric model matching,
+Kalman Filter 또는 Particle Filtering 등의 갱신 알고리즘을 통한 근사화 방법, Hough
+변환 등의 방법들을 사용하여 차선을 검출하고 있다. 그리고 기타 여러 가지 각종
+형태의 교통 상황을 수집하기 위해 이미지 센서와 더불어 RADAR 센서, Laser 센서,
+GPS 등을 사용하고 있다. [2]
+
+
+다. 제안된 LDW 알고리즘
+
+    기존 LDW 알고리즘의 경우 환경적 영향 하에서의 차선 인식의 강인함의 문제와
+여러 가지 도로 형태에 따른 인식률의 차이에 대한 문제를 해결하기 위해서 입력되는 모
+든 종류의 데이터를 저장하고, 여러 단계의 마스크, 필터, 변형을 통한 연산 결과 값을
+비교한다. 그러므로 LDW 알고리즘에서 처리해야 하는 데이터가 굉장히 많기 때문에 실
+시간 처리를 위해서는 고사양 하드웨어가 반드시 필요한 상황이다.
+    본 논문에서는 이러한 문제들을 해결하기 위해 일상에서 사용되는 하드웨어를 통
+한 임의의 동적인 환경 영향 하에서도 강인한 차선인식을 바탕으로 보다 정확한 차선이
+탈 시점을 예측할 수 있는 그림 2와 같은 LDW 알고리즘은 제안한다.
+
+
+
+
+                      그림 2. Processing of LDWS
+
+
+
+
+                                 3
+              II. 차선이탈 경보 알고리즘
+
+가. 전처리 알고리즘
+
+1.   그레이 스케일 변환
+
+     본 논문에서는 카메라의 광축이 차량의 중심축과 일치하게 설치되어 컬러 영상을
+촬영한다고 가정한다. 이러한 가정 하에서, 원활한 실시간 영상처리는 차선을 제외한
+정보를 제거함으로써 영상정보의 크기를 최소화하는 과정이 필요하다. 국내 도로는 밝은
+백색과 황색의 차선으로 도색 되어 있는 것을 고려할 때, 밝기 차이를 기준으로
+구분한다면 차선의 경계와 같은 필요한 정보는 손실되지 않고 자연환경조건이나 차선
+이외의 물체 등의 잡음을 효과적으로 제거할 수 있다. 따라서, 흑과 백 사이의 값을
+256단계로 나누어 흑(0)부터 백(255)까지로 나타내는 그레이 스케일(Gray scale)로
+변환하는 기존의 방법을 적용하였다. [3, 4, 5]
+     그림 4는 그림 3의 실제 영상입력에 대해 그레이 스케일 변환이 이루어진
+결과이다. 차선 정보의 손실은 나타나있지 않은 반면, 영상크기는 큰 폭으로 감소하였다.
+
+
+
+
+ 그림 3. CCD 카메라에 의해 촬영된 원본영상       그림 4. Gray Scale 영상 변환
+
+
+
+
+                              4
+2.   관심영역(ROI, Region Of Interest) 설정
+
+     차선 검출 과정에서 도로의 차선 외의 정보는 불필요한 잡음으로 간주된다. 차선이
+평면    위에   있음을   가정하면    수평소실선(Horizontal   Vanishing   Line)으로   영역을
+한정시키는 기존의 방법으로 계산양의 절감을 실현할 수 있다. [2]
+     실제 도로는 경사도가 존재하므로 이를 고려하여 소실 선을 기준으로 일정치
+이하의 관심영역을 선정한다. 또한, 좌우의 차선만 검출하면 차선이탈여부를 판단
+가능하므로 차선 폭을 고려하여 영상을 관심영역으로 한정 짓는다.
+
+
+3.   에지 추출
+
+     엣지(Edge)추출이란 영상의 밝기가 작은 값에서 큰 값으로, 또는 그 반대로
+변하는    지점에서      가장자리   또는   윤곽선을   추출하는     것을    의미한다.     전처리   된
+도로주행영상에서 차선을          인식하기   위한 알고리즘으로는         도로에서      유효한     엣지를
+추출하는 것이 중요하다. 그레이 스케일 영상에서 밝기의 변화가 큰 부분은 경계를
+나타내고, 일정한 분포를 가진 부분은 경계 면을 나타낸다. 따라서 밝기의 급격한
+변화가 있는 부분을 연산함으로써 경계를 추출할 수 있다.
+
+
+
+
+       그림 5. Gray Scale 영상            그림 6. 관심영역으로 한정된 영상
+
+
+
+
+                                5
+4.   소벨 마스크 (Sobel Mask)
+
+     급격한 밝기 변화율(기울기)를 검출하기 위해 1차 미분 법을 사용한다. 영상에서의
+기울기는      구배(Gradient)로,    그   크기를     구함으로      엣지를      추출할    수   있다.   다만
+영상에서는 수학적인 미분을 수행할 수 없으므로, 인접 화소간의 차를 취하여 1차
+미분에 근사한 값을 구하는 방법을 택한다. 인접 화소간의 차이를 이용하므로 경계
+부위가 좁고 날카롭게 분포하며, 인접한 화소간의 밝기 값의 차이가 큰 경우에 좋은
+효과를 얻을 수 있다.
+     공식1. (a) 수평 방향 미분: G(x) = f(x − 1, y) − f(x + 1, y)
+     공식2. (b) 수직 방향 미분: G(y) = f(x, y − 1) − f(x, y + 1)
+     공식3. (c) 1차 미분에 의한 엣지 추출 방법: ∴ ∇G ≈ |Gx | + |Gy |
+
+     엣지(Edge)를 추출하기 위한 마스크(Mask) 중에서 소벨(Sobel) 엣지 추출은
+모든 방향의 엣지를 추출할 수 있으며, 화소를 비교적 평균화시키기 때문에, 잡음에
+강하다. 그림 7에서와 같이 지면과 카메라의 광축 사이의 각이 충분히 작고 영상의 가로
+폭이 도로 폭에 비해 충분히 넓으면 일반적으로 차선의 기울기는 수평보다 수직에
+근접하므로 윤곽선은 수직성분을 더 많이 가지고 있다.
+     그림    8에    나타나있는      소벨    수직마스크를        적용하면 수직          엣지가 강조되고,
+수평성분을 지닌 잡음이 제거되므로 이를 적용하여 수직 성분 엣지를 추출하였다.
+
+
+
+
+                                그림 7. 카메라의 광각
+
+
+
+
+                                       6
+ 그림 8. 수평, 수직 소벨 마스크
+
+
+
+
+     그림 9. ROI 영상
+
+
+
+
+  그림 10. 수직 마스크 적용
+
+
+
+
+  그림 11. 수평 마스크 적용
+
+
+
+
+그림 12. 소벨 마스크가 적용된 영상
+
+
+
+
+          7
+5.    캐니(Canny) 엣지 추출
+
+      1차 미분 값의 크기는 영상에서 엣지의 존재여부를 알기 위해 사용될 수 있는
+반면, 2차 미분 값의 부호는 엣지 화소가 엣지의 밝은 부분 혹은 어두운 부분에
+있는지를 결정하는데 사용된다. 2차 미분 법을 이용하여 엣지를 검출하면 영상에 대해서
+미분을 두 번 수행하기 때문에 엣지가 중심 방향에 가늘게 형성되면서 검출된 윤곽선이
+폐곡선을 이루게 된다. 2차 미분 연산자의 단점은 밝기 값이 점차적으로 변화되는
+영역에 대해서 반응을 보이지 않다는 것인데, 앞서 소벨 마스크를 적용함으로써 강조된
+수직성분만이 입력영상으로 사용되기 때문에 이러한 단점이 보완된다. 또한, 2차 미분
+연산의 특성상 잡음에 매우 민감한 특성을 가지고 있는데, 이러한 점을 방지하기 위해
+개발된 캐니 엣지 추출은 아래와 같은 알고리즘을 통해 엣지를 강조한다.
+      (a) Smoothing
+      (b) Finding gradients
+      (c) Non-maximum suppression
+      (d) Double thresholding
+      (e) Edge tracking by hysteresis
+
+
+
+
+          Original                  (a) Smoothing         (b) Finding gradients
+
+
+
+
+     (c) Non-maximum            (d) Double thresholding   (e) Edge tracking by
+       suppression                                             hysteresis
+                          그림 13. Canny 엣지 추출 적용 영상
+
+
+
+
+                                           8
+나. 차선 기울기를 이용한 차선 인식
+
+   허프 변환(Hough Transform)은 잡음이 많거나 뚜렷하지 않은 영상에서도 직선
+추출에 용이하다는 장점이 있다. [6] 따라서 캐니 처리를 한 영상에 허프 변환을
+적용하면, 그대로 남아있던 외부환경 요소를 제외시키고 차선을 보다 뚜렷하게 인식할
+수 있다.
+   허프 변환은 일반적인 XY 평면에서의 직선을 Hough Space(직선으로부터의
+거리와 각도 변수 공간)에 나타내어 기울기가 무한대인 직선도 쉽게 처리한다. 영상에서
+각 픽셀들의 ( ρ, θ ) 정보를 계속 누적하여 저장하다가 누적된 값이 최대인 것들을
+XY평면으로 변환하여 영상의 직선을 추출하는 것이 허프 변환의 기본적인 원리이다. [7]
+   이 때 차선 위의 그림자, 도로 표시 등의 점들이 뚜렷하게 인식되는 경우, 이들을
+잇는 직선들도 함께 추출된다. 이렇게 되면 도로 위에 형상들이 많을 때에, 차선 주위의
+직선과 도로 위 물체를 잇는 수평형 직선으로 차선의 형체를 알아볼 수 없는 지경에
+이르게 된다. 따라서 본 논문에서는 차선의 고유한 특성 중 기울기의 특성을 사용하여
+원하는 2개의 차선만을 추출한다.
+   차선은 영상 중심의 왼쪽에서 가장 기울기가 큰 직선과 영상 중심의 오른쪽에서
+가장 기울기가 작은 직선으로 이루어진다. 이 점을 활용하여 허프 변환을 통해 추출된
+직선 중 기울기의 절대값이 가장 큰 상승선과 하강선을 각각 선택한다.
+
+
+
+
+                      그림 14. 허프 변환
+                y = ax + b, ρ = x cosθ + y sinθ
+                ρ=원점에서 직선까지의 거리
+                θ=직선이 이루는 각도, [0, π]
+
+
+
+
+                              9
+그림 15. 허프 변환을 통해 추출된 모든 직선            그림 16. 기울기를 기준으로 선정된 두 직선
+   유의해야 할 것은 다른 외부적 요소로 인해 차선보다 기울기가 급한 직선들이
+존재할 경우이다. 특히, 차선 바깥쪽에서 검출되는 기울기가 가파른 직선들은 차선의
+소실점을 아예 다른 곳으로 옮기게 되어 오경보율을 높이게 된다. 따라서 차선
+바깥쪽에서 기울기가 급한 직선들을 검출하지 않도록 영상의 중심에서 직선까지의
+거리에 일정한 제한을 둔다. 본 논문에서는 영상의 중심점과 차선과의 거리가 평균
+115 픽셀인 것을 참고하여, 거리가 평균거리의 120% 이상일 경우에 그 직선을
+제외시켰다.
+                    115pixel × 120% = 138pixel
+   거리 조건을 포함시키지 않는 경우 갓길을 차선으로 인식하게 되는 것을 아래
+그림 17에서 확인할 수 있다.
+
+
+
+
+                                         d > 150 pixel
+
+
+
+                 d ≈ 115 pixel
+
+
+                그림 17. 갓길을 차선으로 인식한 경우
+
+
+
+
+                                 10
+다. 소실점을 이용한 차선 추정
+
+   일단 두 개의 차선이 인식된 후에 차선 이탈을 판단하는 방법에 대해서는 다양한
+논문에서 연구되어 왔다. 차선 이탈비와 선형회귀를 이용하는 방법 [8], 차선의
+중앙선을 이용하여 구간별 제어 점을 찾는 방법 [9], 차량궤적에 대한 모델을 통해서
+이탈 시간을 추정하는 방법 [10], 엣지 분포 함수를 사용하는 방법 [11] 등이 있다. 각
+방법들은 최대한 정확하게    차선이탈시점을 예측하기 위해 추정 정보를       누적해서
+저장하거나, 입력된 영상을 다각도로 해석하는 등 계산 과정이 길어지는 단점을 지닌다.
+본 연구의 목적은 보다 적은 계산양으로 실시간 경보가 가능한 시스템을 구현하는
+것이기 때문에, 차선의 소실점 정보만을 이용하여 이탈 여부를 파악하도록 한다.
+   본 논문에서 지칭하는 차선의 소실점이란, 차선 인식 알고리즘에서 검출된 양
+차선의 연장선이 만나는 점을 일컫는다. 아래 그림 18은 차량의 가시반경에서 실제
+소실점의 위치를 예측하기 위해 나타낸 것이다. 일반적으로 운전자가 주행 중에 볼 수
+있는 가시거리는 100m 이상으로 길어, 전방으로 내다볼 수 있는 거리와 좌우로 볼 수
+있는 거리의 차이인 ∆ε가 매우 작아 0으로 간주하여도 큰 무리가 없다.
+
+
+
+
+          그림 18. 소실점 위치 파악을 위한 운전자의 가시반경 도식
+
+
+
+
+                         11
+                  x
+
+       y
+
+
+
+
+         왼쪽 차선을           도로 중앙으로           오른쪽 차선을
+         이탈할 경우            주행할 경우           이탈할 경우
+
+                 그림 19. 주행 상황에 따른 소실점의 위치 변화
+   ∆ε ≈ 0 일 경우에 위의 그림 19과 같이 전방 주행 시와 차선 이탈 시의
+소실점들이 같은 횡축에 놓여있다고 가정할 수 있다. 따라서 외부 환경 요인으로 인해
+차선이 1개만 인식된다 하더라도, 소실점의 y좌표를 이미 알고 있기 때문에 소실점을
+이용한 차선이탈경보를 구현하는 데에는 문제가 없다.
+   실제로     차선이   1개만   검출되었을    때   소실점   추정이   제대로   이루어지는지
+확인하기 위하여 나머지 차선을 영상에 나타낸다. 또 경보 화면에서 2개의 차선을 모두
+나타내는 것은 시스템의 가시성을 향상시키기 때문에 경보에 필요한 작업이다. 검출되지
+않은 차선은 그림 20과 같이 소실점 정보와 차량 바로 앞에서의 도로 폭을 통해 추정할
+수 있다. 촬영된 영상에서 차량 바로 앞에서의 도로 폭이 평균 380pixel으로 측정된
+것을 참고하여, 소실점과 영상 맨 아래에 추정되는 점을 연결하면 그림 21과 같은
+결과를 확인할 수 있다.
+
+
+
+
+            그림 20. 차선이 1개만 검출될 경우 나머지 차선의 추정법
+
+
+
+
+                               12
+           그림 21. 촬영된 영상에서 검출되지 않은 차선을 추정한 결과
+     시스템에서 인식된 차선은 파란색, 추정된 나머지 차선은 연두색으로 표현하였다.
+이 때 추정된 차선이 실제 차선과 유사하게 계산된 것을 보아, 앞에서 소실점의 y좌표가
+같다는 가정이 성립함을 알 수 있다.
+
+
+라. 차선이탈 경보 알고리즘
+
+1.   추정된 차량 진행벡터의 기울기를 이용한 차선이탈 경보
+     차선 이탈 여부를 파악하기 위해서 4절에서 언급한 것과 같이 소실점의 정보를
+사용한다. 소실점은 도로가 향하는 방향을 나타내기 때문에 차량의 주행 방향과 도로의
+방향인 소실점을 비교하면 이탈 여부를 쉽게 파악할 수 있다. 차선 이탈은 단순히
+차량이 차선 바깥에 있다는 사실 보다는 차선을 이탈하려 하는 경향성을 중요하게
+생각하기 때문에 좌표간 비교는 큰 의미가 없다. 따라서 본 연구에서는 소실점과 영상의
+중심을 잇는 선의 기울기를 이탈 여부 기준으로 삼는다.
+     차선이 2개 검출될 때의 소실점 정보를 통해 구한 소실점 y좌표의 평균은
+180pixel이다. 차선이 1개만 검출될 경우, y=180pixel일 때의 차선 x좌표를 구하여
+소실점을 파악하고, 차량이 직진 할 때 차량 바로 앞에서의 도로 중앙점을 영상
+중심점으로 사용한다.
+     아래의 그림 22, 23, 24, 25는 차선 이탈 시의 추정된 차량 진행벡터 기울기
+변화를 관측한 영상이다. 좌측 차선 이탈 직전과 그 후의 영상, 우측 차선 이탈 직전과
+그 후의 영상에서 각각의 추정된 차량 진행벡터의 기울기를 측정하면 표 1과 같다.
+
+
+
+
+                           13
+  그림 22. 좌측 차선 이탈 전 주행 화면           그림 23. 좌측 차선 이탈 후 주행화면
+
+
+
+
+  그림 24. 우측 차선 이탈 전 주행화면            그림 25. 우측 차선 이탈 후 주행 화면
+
+
+           추정된 차량
+                            이탈 직전           이탈 후
+         진행벡터의 기울기
+
+            좌측 차선            4.35            3.42
+
+            우측 차선            4.33            3.10
+
+                표1. 추정된 차량 진행벡터의 기울기 값
+    결과적으로 차선을 이탈할 시에 소실점과 영상 중심점을 이은 직선의 기울기가
+대략 3.5 ~ 4.3 의 값을 지니므로, 그 사이 값인 기울기 4.2 를 차선 이탈 기준으로
+택하였다.
+    그러나 추정된 차량 진행벡터의 기울기가 기준인 알고리즘에서 발생할 수 있는
+문제점은, 차선을 완전히 이탈하여 차선이 영상의 중심 쪽으로 옮겨진 경우에 소실점이
+영상의 중앙에 있기 때문에 이탈 경보를 울리지 못하는 것이다. 이 문제를 해결하기
+위하여 보안 알고리즘으로 제시하는 것은 영상 내에서 차선의 모든 x좌표가 영상
+중심부에 모두 포함될 경우도 차선을 이탈한 것으로 간주하는 것이다.
+
+
+
+
+                            14
+2.   차선 위치를 이용한 이탈경보알고리즘
+
+     추정된 차량 진행벡터의 기울기가 기준인 알고리즘에서 발생할 수 있는 문제점은
+차선을 완전히 이탈하여 차선이 영상의 중심 쪽으로 옮겨진 경우, 소실점이 영상의
+중앙에 있기 때문에 이탈 경보를 울리지 못하는 것이다. 이 문제를 해결하기 위하여
+보안 알고리즘으로 제시하는 것은 영상 내에서 차선의 모든 x좌표가 영상 중심부에
+포함될 경우도 차선을 이탈한 것으로 간주하는 것이다. 여기서 중심부는 영상의 x축
+중앙 20% 구간으로 지정하며, 아래의 그림 26과 같이 영상 내에서 차선의 x축 길이가
+96 pixel 이내일 때 경보를 울린다.
+                    480pixel × 20% = 96pixel
+     위 알고리즘의 적용으로 차량이 차선을 완전히 이탈하였을 때에도 지속적으로
+경고 신호를 주어, 경보 성능의 확연한 향상을 실험에서 확인하였다.
+
+
+3.   간헐적 차선 인식오류 보정
+
+     3절의 허프 변환을 사용해 차선을 인식할 때에, 날씨와 같은 외부 환경으로 차선
+인식 방해 요소가 존재하는 경우, 차선이 손상된 경우, 직선 도로가 아닌 도로에서
+시스템을 구동할 경우 등에서 차선 인식의 오류가 발생할 수 있다. 이러한 인식의
+오류는 영상에서 지속적으로 발생하지는 않으나, 간헐적으로 나타나는 것만으로도
+오경보율을 매우 높일 수 있다. 따라서, 차선 이탈이 2회 이상 감지된 경우에
+운전자에게 경보를 울리도록 하는 것과 Fading Memory Filter를 이용해 소실점과 차선
+추정을 안정화시키는 두 가지의 방법을 택하였다.
+     Fading Memory Filter는 디지털 잡음 필터 종류의 하나로 이득 계산이 비교적
+간단하고, 이전 측정치보다 새로운 측정치에 대한 비중을 늘려 잡음 안정화에 효과적인
+필터이다. [12] 이를 사용하여 예측치와 추정치에 대한 식을 나타내면 표 2와 같다.
+
+
+
+
+               그림 26. 차선이 영상의 중심부에 위치하는 경우
+
+
+                              15
+         Digital Fading
+                                         위치                                속도
+         Memory Filter
+
+
+          예측치 갱신                𝑥̅𝑛 = 𝑥̂𝑛−1 + 𝑥̇̂n−1 ∙ 𝑇𝑠              𝑥̇ ̅𝑛 = 𝑥̇̂n−1
+
+                                                                                𝐻 ∗
+          추정치 갱신                𝑥̂𝑛 = 𝑥̅𝑛 + G(𝑥𝑛∗ − 𝑥̅𝑛 )      𝑥̇̂n = 𝑥̇ ̅𝑛 +     (𝑥 − 𝑥̅𝑛 )
+                                                                                𝑇𝑠 𝑛
+
+                                              𝑥̅𝑛 : 예측치, 𝑥̇ ̅𝑛 : 속도 예측치
+                                              𝑥̂𝑛 : 추정치, 𝑥̇̂n : 속도 추정치
+           변수 정의
+                                                            𝑥𝑛∗ : 실측값
+
+                                                 G: 1 − 𝛽 2 , 𝐻: (1 − β)2
+
+                   표2. Digital Fading Memory Filter Parameters
+
+
+
+  Case      필터 적용         𝒙∗𝒏 정의             유효성 검사                   이득값 정의              필터 적용
+
+                                         |𝑥𝑛∗ − 𝑥̅𝑛 | > 𝜀 이면              β=0
+ 차선 2개                    실측치
+  인식                      𝑥𝑛∗ 사용
+                                        |𝑥𝑛∗ − 𝑥̅𝑛 | < ε 이면               β≠0
+              예측치                                                                              추정치
+                                         |𝑥𝑛∗ − 𝑥̅𝑛 | > 𝜀 이면              β=0
+ 차선 1개       𝑥̅𝑛 갱신       4절에서                                                                 𝑥̂𝑛 갱신
+  인식                      𝑥𝑛∗   계산      |𝑥𝑛∗ − 𝑥̅𝑛 | < ε 이면               β≠0
+
+차선 인식 X                                           β=0
+
+               표3. 예측치의 유효성 검사 결과에 따른 추정치 갱신 방법
+   예측치는 필터를 적용하여 매 프레임마다 자동 갱신하는 소실점 정보이다. 이 때,
+예측치의 유효성 검사 결과에 따라 추정치를 다르게 갱신한다. 본 연구에서는 추정치와
+측정치가 10pixel 이하의 차이를 보이는지 확인하는 것을 유효성 검사로 정의하였다.
+여기서 주목해야 할 것은, 2개의 차선이 인식될 경우에는 실측치를 사용한 소실점
+정보를 유효성 검사에 사용하고, 1개의 차선이 인식될 경우에는 4절에서 추정한 소실점
+정보를 사용하는 것이다. 이에 대한 알고리즘을 아래의 표 3에 정리하였다.
+   유의할 것은 차선이 전혀 인식되지 못한 경우가 여러 번 반복되면 이전 데이터를
+이용해 차선을 추정하는 것이 무의미해진다는 것이다. 따라서, 차선을 하나도 인식하지
+못하는 경우가 4번 이상 반복되면 추정 값을 초기화 시키는 조건을 추가하였다. 또,
+
+소실점의 y좌표는 4절의 내용에 따라 변동이 심하지 않으므로 β = 0.01의 작은 값으로
+
+                                            16
+정의하며, 상대적으로 변동이 심하고 안정화율이 높아야 하는 x좌표는 본 실험의 특성을
+
+고려하여 β = 0.5 로 정의하였다. 아래의 표 4는 필터 적용 전과 후의 소실점 정보를
+그래프로 나타낸 것이다.
+
+   결과를 보아 소실점 x좌표의 변화량이 많아 추정시 β 값을 충분히 크게
+하였음에도 불구하고 잡음제거가 잘 이루어지지 않음을 확인하였다. 반면에, Y좌표는
+필터를 적용하자 값이 더 안정되게 나타나는 것을 볼 수 있다. 따라서 추후에 x좌표를
+위한 필터 값의 조정, 혹은 다른 필터의 적용을 연구하는 것이 필요하다.
+
+                                     실험 데이터                                                                                     추정데이터
+
+                                 Experimental X Data of Vanishing Point                                                       Estimation X Data Vanishing Point
+                 800                                                                                       900
+                                                                    Experimental X Data                                                                           Estimation X Data
+                 700                                                                                       800
+
+                                                                                                           700
+                 600
+
+                                                                                                           600
+                 500
+소실점                                                                                                        500
+      X[pixel]   400
+                                                                                               X[pixel]
+                                                                                                           400
+X좌표              300
+                                                                                                           300
+
+                 200
+                                                                                                           200
+
+                 100                                                                                       100
+
+                  0                                                                                         0
+                       0    5   10     15      20     25       30         35    40        45                     0   5   10      15      20     25       30         35      40        45
+                                               Time[sec]                                                                                 Time[sec]
+
+
+
+
+                                 Experimental Y Data of Vanishing Point                                                       Estimation Y Data Vanishing Point
+                 300                                                                                       300
+                                                                    Experimental Y Data                                                                           Estimation Y Data
+
+                 250                                                                                       250
+
+
+
+                 200                                                                                       200
+
+소실점
+      Y[pixel]                                                                                  Y[pixel]
+                 150                                                                                       150
+
+
+Y좌표              100                                                                                       100
+
+
+
+                  50                                                                                        50
+
+
+
+                   0                                                                                         0
+                       0    5   10     15      20     25       30         35    40        45                     0   5   10      15      20     25       30         35     40         45
+                                               Time[sec]                                                                                 Time[sec]
+
+
+
+
+                           표4. Digital Fading Memory Filter 적용 전후의 소실점 X, Y 좌표
+
+
+
+
+                                                                                17
+그림 27. Processing of Digital fading memory filter
+
+
+
+
+                       18
+                     III. 실험결과
+   제안된 알고리즘의 성능을 검증하기 위해 실제 도로 환경에서 취득된 데이터를
+활용하였다. 실험에 사용된 차량은 CCD 카메라를 장착하고 포항 신항만 공단도로를
+주행하며 다양한 형태의 차선변경을 하였다. 비전 센서에서 입력된 영상처리와 차선인식
+및 경보알고리즘을 구현하기 위해 Pentium 2.4Ghz급 CPU를 사용하였으며, Visual
+Studio 2010에서 OpenCV 라이브러리를 활용하였다.
+   수집된 데이터에서 일반적인 차선이탈상황의 경우를 선정하고, 각각의 상황에서의
+연산속도와 경고메시지의 출력여부를 수집하여 알고리즘의 성능을 검증하였다.
+   아래의 그림 28은 위의 실험 환경에서 얻은 영상이다. 정상적으로 차선을
+유지하면서 주행하는 경우 좌, 우 차선의 각도가 일정한 정도의 각도로 유지되는 것을
+확인할 수 있다. 양 측 차선의 기울기 차이는 차량의 중심축과 도로의 중심축이
+일치하지 않아 발생한 것이다. 이 수치는 운전자의 운전습관이나, LDWS 시스템 싱글
+비전 센서의 위치와 광축에 따라 달라질 수 있으며, 실험적으로 취득한 정보를 사용하여
+영상처리를 구현하였다. [2]
+    실험용 주행영상을 촬영 시에 실제 상황에서 발생할 수 있는 다양한 도로환경을
+인위적으로 구성하여 임의의 환경에서 차선 검출의 가능 여부를 확인하였다. 차선이
+명확히 보이는 보통 상황과, 단일 황색 중앙선 옆을 주행하는 상황, 갓길 주차선 옆을
+주행하는 상황, 차선이 흐려진 경우 등의 다양한 상황에서 시뮬레이션을 해보았다. 이전
+절에 기술하였던, 차선의 기울기와 중심과의 거리를 활용하여 검출된 차선을 파란색으로
+표현하고, 예측 알고리즘을 사용하여 예측된 차선을 초록색으로 표시하였다. 또한
+차선이탈여부를 판단하는 기준이 되는 소실점과 차선의 중심을 이은 선을 황색으로
+표시하여 식별하기 용이하도록 하였다. 경보 알고리즘에 의해 경보가 발현될 경우
+화면에 경고 메세지를 표시하였다. 아래의 그림들은 각각의 환경에서의 차선 검출
+결과이다. 각각에 해당하는 (a) 그림은 입력영상이고, (b) 그림은 Sobel Mask를 적용한
+영상이며, (c) 그림은 Canny 필터를 사용하여 Edge를 추출한 영상이다. (d) 그림은
+5절에서 기술한 경보 알고리즘을 적용하여 차선을 표시한 최종 결과이다.
+
+
+
+
+                           19
+                     그림 28. 실제 도로주행 중 취득된 영상
+
+
+
+
+         (a) Gray                         (b) Sobel Mask
+
+
+
+
+         (c) Canny                       (d) Lane Detection
+                     그림 29. 점선 사이에서의 차선 검출
+   그림 29의 조건은 가장 일반적인 도로 상황이다. 양 측의 차선이 뚜렷이
+표시되고, 차선 각각의 기울기가 가장 크기 때문에 완벽하게 차선이 검출되었다. 차선
+이탈이 감지되지 않았기 때문에 경보 메시지 또한 표기되지 않았다. 부분적으로 영상의
+관심영역에 표시되는 차선이 적은 경우, 예측 알고리즘을 활용한 초록색 선이 이전에
+검출된 차선과 동일하게 표시되는 것을 확인할 수 있었다.
+
+
+
+
+                               20
+         (a) Gray                          (b) Sobel Mask
+
+
+
+
+         (c) Canny                     (d) Lane Detection
+                     그림 30. 중앙선을 낀 차선 검출
+   그림 30의 조건은 중앙선을 낀 도로 상황이다. 기존의 논문들에서는 컬러정보를
+RGB채널 별로 분류하여 황색 중앙선을 별도로 인식하는 방법을 제시하였다. [2]
+인식률을 획기적으로 상승시킬 수 있는 반면, 추가적으로 연산이 필요하기 때문에
+저사양에서는 초당 처리프레임이 감소하는 현상을 보였다. 그러나, 본 논문에서 제시한
+알고리즘은 위와 같은 방식을 활용하지 않고도 적은 연산량으로도 그림3에서와 같이
+황색선을 검출할 수 있는 것을 확인할 수 있다.
+
+
+
+
+                             21
+         (a) Gray                     (b) Sobel Mask
+
+
+
+
+         (c) Canny                   (d) Lane Detection
+                 그림 31. 갓길 주차선을 포함한 차선 검출
+   그림 31은 직선 차선뿐만 아니라, 갓길 주차선이 포함되는 예외적인 상황의
+영상이다. 차선의 기울기만으로 검출하면 갓길 주차선으로 유도되는 선이 인식될 수가
+있지만, 도로의 중심점과 일정거리 이하의 거리를 가지는 직선만을 검출하는 알고리즘을
+활용하여 정상적인 차선을 인식할 수 있다. 상당 부분 이물질에 덮이거나, 또는
+마모되어 마커(Marker)가 영상에 뚜렷하게 나타나지 않는 경우이다. 이 경우 해당
+차선을 인식하지 못하는 경우가 발생하는데, 이전의 차선 정보와 소실점 정보를 이용한
+예측 알고리즘을 활용한 초록색 선이 차선과 동일하게 표시되는 것을 확인 할 수 있다.
+
+
+
+
+                            22
+         (a) Gray                         (b) Sobel Mask
+
+
+
+
+         (c) Canny                      (d) Lane Detection
+                     그림 32. 차선을 이탈 시의 차선 검출
+   그림 32은 차선을 이탈 시의 차선 검출이다. 두 개의 차선이 모두 인식이 되었고,
+중앙의 기준선의 각도가 정해진 값 이하로 작아졌기 때문에, 경보 알고리즘이 작동하여
+경보메시지가 영상에 표시된 것을 확인할 수 있다.
+
+
+
+
+                               23
+         (a) Gray                         (b) Sobel Mask
+
+
+
+
+         (c) Canny                       (d) Lane Detection
+                     그림 33. 인도 블럭이 인식된 차선 검출
+   그림 33은 인도의 블럭이 인식된 상황이다. 차선이 흐리게 나타나는 상황에서
+인도 블럭의 측면과 상단의 명암대비가 강렬하게 나타나서 차선보다 더 주요한 선으로
+인식되었다.
+
+
+
+
+                               24
+            (a) Gray                        (b) Sobel Mask
+
+
+
+
+            (c) Canny                      (d) Lane Detection
+                        그림 34. 방지턱 통과 시 차선 검출
+   그림 34는 방지턱 통과 시의 알고리즘 작동 영상이다. 기존 알고리즘이 도로가
+평면인 것을 가정하고, 실험적인 변수들을 사용하였던 점과 평면에서의 소실점은 상하
+움직임이 제한된 것을 활용하였기 때문에 방지턱을 통과하는 것과 같은 지표면의 평면도
+변화가 발생하는 상황에서는 소실점 예측의 오류로 인해 알고리즘이 오작동하는 것을
+확인할 수 있다.
+
+
+
+
+                                 25
+                         IV. 결         론
+      기존 LDW 알고리즘은 매개변수의 모델링과 칼만 필터 추정, 하프 변환과 같은
+다양한    방법을   포함하여   차선   이탈    검출의   성능을   보완하였다.   그러나,   이러한
+알고리즘들은 많은 연산량을 요구하며 여전히 차선 인식 성능의 개선, 정확한 차선 교차
+시간의 계산에 대해 신뢰도 확보가 필요하다. 본 논문에서는 기존의 방법과 대비하여
+차선 기울기 추정 및 보완을 통한 계산량의 절감을 실현한 차선 검출 알고리즘을
+제안하였다. 제안된 알고리즘은 차선 인식에 필요한 관심영역을 선택하여 효율성을
+높이고, 그레이스케일 변환, 소벨 마스크, 캐니 필터를 순차적으로 적용함으로써 잡음을
+최소화하여 신뢰할 수 있는 엣지(Edge)를 추출할 수 있다. 추출된 엣지를 기반으로
+직선 인식 및 소실점 추정을 통한 차선 인식을 구현하기 위해 하프 변환이 사용되었다.
+또한,   차선의    결정   조건으로   직선의   기울기와   영상   하단부   중심점과의     거리가
+사용되었다. 이 과정에서 발생할 수 있는 차선 검출에서의 산발적인 오류를 수정하는
+페이딩 메모리 필터가 적용되었다. 이를 통해 지속적으로 변화하는 실제 운전 상황에서
+신뢰할 수 있는 성능의 LDW 알고리즘을 제안하였다. 향 후 연구 과제로는 차선의
+인식과 관련한 문제로 곡선 도로와 환경의 영향에 따른 인식불가문제 개선, 그리고
+급격한 밝기의 변화가 있는 상태에서도 차선 검출이 가능한 알고리즘을 개발하는 것이
+필요할 것으로 사료된다. 이를 위하여 컬러 정보를 이용하여 색 모델의 평균과 분산
+값을 산출하여 부분 관심영역을 지정함으로써 그림자가 포함된 영상에서의 정확도를
+높이는 방법, 입력영상의 중첩기법과 예측필터를 사용하는 방법 등이 추가적으로 고려할
+수 있는 알고리즘이다. [2], [13], [14]
+      또한, 진보된 경보 알고리즘을 위해 싱글 비전 센서로 촬영할 경우 발생할 수 있는
+차선 왜곡을 역원근 변환하는 알고리즘의 적용과, 영상을 분할하여 인식함으로써 차량의
+진행방향을 인식하는 방법을 도입, 차량의 동역학 모델링(Dynamic Modeling)을 통한
+교차시간(TLC: Time to Lane Crossing)계산을 적용함으로써 실제적인 도로에서의
+경보성능을 높일 수 있을 것이다. [9], [15]
+
+
+
+
+                               26
+                              V. 참고문헌
+
+[1]   이홍재, 1999.4, 전자통신동향분석 제14권 제2호, “국내외 지능형 교통시스템(ITS)
+      추진현황과 전망” pp. 58-59.
+
+[2]   오승훈, 2010 .12, “칼라정보 및 차선 모델의 통합에 의한 차선 인식에 관한 연구”
+
+[3]   Jiang Gabgyi, Chen Yanhua, Yu mei, Zheng Yi, "Approach to Lane Departure
+      Detection", Proc. of ICSP2000, pp. 971-974, 2000.
+[4]   Pau-Lo Hsu, Hsu-Yuan Cheng, Bol-Yi tsuei and Wen-Jing Huang, "the
+      Adaptive lane Departure Warning System", SICE 2002, Osaka, pp 2867-
+      2872, Aug. 2002.
+
+[5]   신천우, 2005.08, “컬러정보처리를 이용한 차선이탈경보시스템의 연구”
+
+[6]   배정호, 김수웅, 이해연, 이현아, 김병만, 2009.2, 정보처리학회논문지 B 제16-
+      B권 제1호, “단일차선추출 및 중심점 분석을 통한 차선이탈검출 알고리즘”, pp.
+      35-46.
+[7]   장윤,   기창두,    2002,   기계의    날    선포   및   기계관련      산학연    연합심포지엄
+      (한국자동차공학회 편), ”Hough Transform을 이용한 차선 인식과 응용”, pp.
+      912-917.
+
+[8]   이준용, 이운근, 2004, 한국자동차공학회 추계학술대회논문집, “지능형자동차용
+      차선이탈경보시스템”, pp. 1271-1276.
+
+[9]   김덕래, 문호선, 김용득, 2005.7, 전자공학회 논문지 제42권 SP 제4호, “B-
+      Snake를 이용한 차선 검출 및 추적 알고리즘에 관한 연구”, pp. 435-444.
+
+[10] 이준섭, 2008.12, “지능형자동차를 위한 차선이탈경보시스템의 최적화 방법”
+[11] 배정호, 김수웅, 이해연, 이현아, 김병만, 2009.2, 정보처리학회논문지 B 제16-
+      B권 제1호, “단일차선추출 및 중심점 분석을 통한 차선이탈검출 알고리즘”, pp.
+      35-46.
+[12] Fundamentals of Kalman Filtering: A Practical Approach, 2nd edition(Paul
+     Zarchan)
+[13] 김민규, 이운근, 고덕화, 백광렬, 2002.7, 대한전기학회 하계학술대회 논문집,
+      “강인한 차선 검출을 위한 연속영상의 효율적인 신호처리기법”, pp. 2770-2773.
+
+[14] 김상용, 오세영, 2001.12, 자동차공학회지 제23권 제6호, “차선 이탈경보 및
+      이탈방지 시스템 기술”, pp. 21-25.
+
+[15] 이상민, 2009.8, “싱글 비전 센서를 이용한 왜곡된 차선 보정 알고리즘 개발”
+
+
+
+
+                                       27
+부        록
+
+
+
+
+    28
+1.        C coding
+
+// testOpenCV.cpp: 콘솔 응용 프로그램에 대한 진입 점을 정의합니다.
+
+
+
+#include "stdafx.h"
+#include <opencv\cv.h>
+#include <opencv\highgui.h>
+#include <opencv2\opencv.hpp>
+#include <opencv2\core\core.hpp>
+#include <iostream>
+using namespace cv      ;
+using namespace std ;
+#define ROI_WIDTH           0.80
+#define ROI_HEIGHT          0.30
+#define ROI_X               0.15
+#define ROI_Y               0.60
+#define MIN_SLOPE           0.20
+#define MIDLINE_X           0.53
+#define LANE_DIF            0.70
+#define MIDLINE_SLOPE 4.50
+#define N_FRAME             10000
+#define SORT                10
+#define DIS                 0
+#define VEL                 1
+#define Ts                  20
+
+
+/*****         Warning Function     ******/
+int Warning( IplImage* src0, int cnt_warning )
+{
+    if( cnt_warning > 1 )
+    {
+        CvFont font ;
+        cvInitFont( &font, CV_FONT_HERSHEY_SIMPLEX, 1.0, 1.0, 0, 3, CV_AA ) ;
+        cvPutText( src0, "Warning!", cvPoint( 10, 250 ), &font, cvScalar( 0, 0, 255, 0 ) ) ;
+    }
+    cnt_warning++ ;
+    return cnt_warning ;
+}
+
+
+
+                                                     29
+/*****         Validity Test       ******/
+int ValidityTest( float est, float mes, float std )
+// Validity check by comparing measured data and estimated data as result of fading memory filter
+{
+    if( abs( est-mes ) > std )
+    {
+        return 0 ; // valid data
+    }
+    else
+    {
+        return 1 ; // invalid data
+    }
+}
+
+
+/*****         Fading Memory Filter          ******/
+int MemoryFilter( int CUR_FRAME, float est[2][N_FRAME], float mes[N_FRAME], float beta, float std )
+// Fading Memory Filter for reduicing noise
+{
+    int     cnt=0;
+    int     PRE_FRAME=CUR_FRAME-1 ;
+    float G = ( 1-beta*beta ) ;
+    float H = ( 1-beta )*( 1-beta ) ;
+    float bar = ( mes[CUR_FRAME]-( est[DIS][PRE_FRAME]+est[VEL][PRE_FRAME]*Ts ) ) ;
+
+
+    est[DIS][CUR_FRAME] = est[DIS][PRE_FRAME] + est[VEL][PRE_FRAME]*Ts + G*bar ;
+    est[VEL][CUR_FRAME] = est[VEL][PRE_FRAME] + (H/Ts)*bar ; // Equations of Fading Memory Filter
+
+
+    if( ValidityTest( est[DIS][CUR_FRAME], mes[CUR_FRAME],std ) ) // Validity Check
+    {
+        return 0;
+    }
+    else
+    {
+        est[DIS][CUR_FRAME] = mes[CUR_FRAME] ;
+        est[VEL][CUR_FRAME] = ( 1/Ts )*( mes[CUR_FRAME]-est[DIS][PRE_FRAME] ) ;
+        return cnt++ ; // for unvalid data, Reestimate with 0 beta
+    }
+}
+
+
+
+                                                       30
+/*****           Main Function       ******/
+int main()
+{
+    IplImage* src0 ;
+    CvVideoWriter* writer = 0 ;
+    CvCapture* capture = cvCreateFileCapture( "road_1.wmv" ) ;
+
+
+    int cnt_warning = 0 ;
+    int p                 = 0 ;
+    int cnt_filter        = 0 ;
+    int pre_cnt           = 0 ;
+
+
+    float van_x_est[2][N_FRAME] = {0} ;
+    float van_y_est[2][N_FRAME] = {0} ;
+    float mes[SORT][N_FRAME]           = {0} ;
+    float beta ;
+
+
+    FILE *data ;
+    data=fopen("data.txt","w") ;
+    fprintf(data,"frame\tvan_x\tvan_y\est_x\est_y\est_vx\est_vy\n") ;
+    while(1)
+    {
+        cvGrabFrame(capture);
+        if((src0=cvRetrieveFrame(capture)) != 0)
+        {
+            int decrs_max = 0, incrs_max = 0 ;
+            float angle[100] = {0}, pointa_x[100] = {0}, pointa_y[100] = {0} ;
+            float pointb_x[100] = {0}, pointb_y[100] = {0}, dis[100] = {0} ;
+            float k1 = 0, k2 = 0, k_mid = 0, van_x = 0, van_y = 0 ;
+            float sym1_x = 0, sym1_y = 0, sym2_x = 0, sym2_y = 0 ;
+
+
+            CvPoint mid_line1, mid_line2, newline1, newline2, mid_pt ;
+            //Define the point of the Mid line
+            CvPoint pt_neg1, pt_neg2, pt_pos1, pt_pos2 ;
+            //Define the point of the Lane detection
+            IplImage* src = cvCreateImage( cvGetSize(src0), IPL_DEPTH_8U, 1) ;
+            //Define the Gray
+            IplImage* roi = cvCreateImage( cvSize( src->width*ROI_WIDTH,src->height*ROI_HEIGHT ),IPL_DEPTH_8U, 1 ) ;
+
+            //Define the ROI
+
+
+                                                            31
+IplImage* roi_sobel = cvCreateImage( cvGetSize( roi ), 8, 1 ) ;
+//Define the Sobel mask
+IplImage* roi_canny = cvCreateImage( cvGetSize( roi ), 8, 1 ) ;
+//Define the Canny
+CvSeq* lines ;
+//Information of Hough Transform
+CvMemStorage* storage = cvCreateMemStorage( 0 ) ;
+//Memory of Hough Transform
+
+
+/***     Original -> Gray ***/
+cvCvtColor( src0, src, CV_RGB2GRAY ) ;
+cvShowImage( "Gray", src ) ;
+
+
+/***     Gray -> ROI      ***/
+cvSetImageROI( src, cvRect( src->width*ROI_X,src->height*ROI_Y,src->width*ROI_WIDTH,src->height*ROI_HEIGHT ) ) ;
+
+cvCopy( src, roi ) ;
+cvShowImage( "ROI", roi ) ;
+
+
+/***     ROI -> Sobel Mask         ***/
+cvSobel( roi, roi_sobel, 1, 0, 3 ) ;
+cvShowImage( "ROI-sobel", roi_sobel ) ;
+
+
+/***     ROI -> Canny       ***/
+cvCanny( roi_sobel, roi_canny, 200, 300, 3 );
+
+
+/***     ROI     ***/
+cvShowImage( "ROI-canny", roi_canny ) ;
+
+
+/***     ROI -> Hough transform           ***/
+lines = cvHoughLines2( roi_canny, storage, CV_HOUGH_STANDARD, 1, CV_PI/180, 50, 0, 0 ) ;
+
+
+/*** Lane detection         ***/
+for( int i = 1; i <= MIN(lines->total,100); i++ )
+{
+    float* line = ( float* )cvGetSeqElem( lines, i ) ; //Information of Line angle and distance
+    float rho     = line[0] ;                                       //Distance of Original point and Line
+    float theta = line[1] ;                                         //Angle of Line
+    double a    = cos(theta), b = sin(theta) ;                      //Information of Cose and Sine
+    double x0 = a*rho, y0 = b*rho ;                                 //Cordinate of Point
+
+
+                                                      32
+    /***        Define the two point of the Line         ***/
+    pointa_x[i] = cvRound( x0 + 1000*(-b) ) + src->width*ROI_X                   ;
+    pointa_y[i] = cvRound( y0 + 1000*(a) ) + src->height*ROI_Y ;
+    pointb_x[i] = cvRound( x0 - 1000*(-b) ) + src->width*ROI_X                   ;
+    pointb_y[i] = cvRound( y0 - 1000*(a) ) + src->height*ROI_Y ;
+
+
+    /***         Define the Line slope       ***/
+    if ( b != 0 ) angle[i] = a/(-b) ;
+    else angle[i] = 0 ;
+
+
+    /***        Calculate between the Mid point and the Line              ***/
+    mid_pt.x = ( src->width )*MIDLINE_X; mid_pt.y = ( src->height ) ;
+    dis[i] = abs( angle[i]*mid_pt.x-mid_pt.y+pointa_y[i]-pointa_x[i]*angle[i] )/sqrt( angle[i]*angle[i]+1 ) ;
+
+
+
+    /***        Detection of the smallest distance Line            ***/
+    if( dis[i] < 150 )
+    {
+        if( angle[i] < (-1)*MIN_SLOPE )
+        {
+            if( angle[i-1] < angle[i] ) decrs_max = i-1 ;
+            else decrs_max = i ;
+        }
+        else if( angle[i] > MIN_SLOPE )
+        {
+            if( angle[i-1] > angle[i] ) incrs_max = i-1 ;
+            else incrs_max = i ;
+        }
+        else
+        {
+            decrs_max = 0 ;
+            incrs_max = 0 ;
+        }
+    }
+}
+
+
+/***           Calculate the Lane slope       ***/
+k1 = ( pointb_y[decrs_max]-pointa_y[decrs_max] )/( pointb_x[decrs_max]-pointa_x[decrs_max] ) ;
+k2 = ( pointb_y[incrs_max]-pointa_y[incrs_max] )/( pointb_x[incrs_max]-pointa_x[incrs_max] ) ;
+
+
+
+
+                                                         33
+/***       Two lane detection         ***/
+if( decrs_max != 0 && incrs_max != 0 )
+{
+    /***     Calculate the Vanishing point            ***/
+    van_x = ( k1*pointa_x[decrs_max]-k2*pointa_x[incrs_max]+pointa_y[incrs_max]-pointa_y[decrs_max] )/( k1-k2 )           ;
+    van_y = ( k1*k2*( pointa_x[decrs_max]-pointa_x[incrs_max] )-k2*pointa_y[decrs_max]+k1*pointa_y[incrs_max] )/( k1-k2 ) ;
+
+
+
+    mes[0][p] = van_x ;
+    mes[1][p] = van_y ;
+
+
+    /***     Memory Filter        ***/
+    MemoryFilter( p,van_x_est,mes[0],0.5,10 ) ;
+    MemoryFilter( p,van_y_est,mes[1],0.01,10 ) ;
+
+
+    /*** Measurement update ***/
+
+
+    van_x = van_x_est[DIS][p] ;
+    van_y = van_y_est[DIS][p] ;
+
+
+    fprintf( data,"%d\t%.3f\t%.3f\t%.3f\t%.3f\t%.3f\t%.3f\tTWO LINE\n",
+    p,mes[0][p],mes[1][p],van_x_est[DIS][p],van_y_est[DIS][p],van_x_est[VEL][p],van_y_est[VEL][p] ) ;
+
+
+
+    /***     Draw the Mid line         ***/
+    mid_line1.x = ( src->width )*MIDLINE_X;              mid_line1.y = ( src->height ) ;
+    mid_line2.x = van_x ;                                mid_line2.y = van_y ;
+    cvLine( src0, mid_line1, mid_line2, CV_RGB( 255,188,0 ), 2, 8 ) ;
+
+
+    /***     Draw the Lane       ***/
+    pt_neg1.x = van_x ; //pointa_x[decrs_max]
+    pt_neg1.y = van_y ; //pointa_y[decrs_max]
+    pt_neg2.x = ( ( src->height )*0.99-pointa_y[decrs_max] )/k1+pointa_x[decrs_max] ;
+    pt_neg2.y = ( src->height )*0.99 ;
+    pt_pos1.x = van_x ; //pointa_x[incrs_max]
+    pt_pos1.y = van_y ; //pointa_y[incrs_max]
+    pt_pos2.x = ( ( src->height )*0.99-pointa_y[incrs_max] )/k2+pointa_x[incrs_max] ;
+    pt_pos2.y = ( src->height )*0.99 ;
+    cvLine( src0, pt_neg1, pt_neg2, CV_RGB( 0,0,255 ), 2, 8 ) ;
+    cvLine( src0, pt_pos1, pt_pos2, CV_RGB( 0,0,255 ), 2, 8 ) ;
+
+
+
+
+                                                         34
+    /***        Calculate the Mid line slope         ***/
+    if( ( ( src->width )*MIDLINE_X-van_x ) != 0 ) k_mid = ( src->height-van_y )/( ( src->width )*MIDLINE_X-van_x ) ;
+
+    else k_mid = 0 ;
+
+
+    /***        Warning   ***/
+    if( abs( k_mid ) < MIDLINE_SLOPE ) cnt_warning = Warning( src0,cnt_warning ) ;
+    else cnt_warning = 0 ;
+}
+/***           One lane detection     ***/
+else if( decrs_max != 0 || incrs_max != 0 )
+{
+    if( incrs_max != 0 )
+    {
+        sym1_x = ( ( src->height )*0.5625-pointa_y[incrs_max] )/k2+pointa_x[incrs_max] ;
+        sym1_y = ( src->height )*0.5625 ;
+        sym2_x = ( ( src->height )*0.99-pointa_y[incrs_max] )/k2+pointa_x[incrs_max]-380 ;
+        sym2_y = ( src->height )*0.99 ;
+
+
+        /***     Calculate the Vanishing point         ***/
+        van_x = sym1_x ;
+        van_y = sym1_y ;
+
+
+        mes[0][p] = van_x ;
+        mes[1][p] = van_y ;
+
+
+        /*** Memory Filter ***/
+        pre_cnt = cnt_filter ; // Check for invalid measurement
+        cnt_filter += MemoryFilter( p,van_x_est,mes[0],0.5,10 ) ;
+        cnt_filter += MemoryFilter( p,van_y_est,mes[1],0.01,10 ) ;
+
+
+        if( pre_cnt==cnt_filter ) cnt_filter = 0 ;
+        else if( cnt_filter>3 ){ van_x_est[DIS][p]=0;van_x_est[VEL][p]=0 ; }
+     // Initialize for continueous invalid measuremnet
+
+
+        /*** Measurement update ***/
+    van_x = van_x_est[DIS][p] ;
+    van_y = van_y_est[DIS][p] ;
+    fprintf( data,"%d\t%.3f\t%.3f\t%.3f\t%.3f\t%.3f\t%.3f\tINC LINE\n",
+    p,mes[0][p],mes[1][p],van_x_est[DIS][p],van_y_est[DIS][p],van_x_est[VEL][p],van_y_est[VEL][p] ) ;
+
+
+
+
+                                                         35
+        /***      Draw the Mid line         ***/
+        mid_line1.x = ( src->width )*MIDLINE_X ;               mid_line1.y = ( src->height )*0.99 ;
+        mid_line2.x = van_x;                                mid_line2.y = van_y ;
+        cvLine( src0, mid_line1, mid_line2, CV_RGB( 255,188,0 ), 2, 8 ) ;
+
+
+        /***     Draw the Lane       ***/
+        pt_pos1.x = ( ( src->height )*0.5625-pointa_y[incrs_max])/k2+pointa_x[incrs_max] ; //pointa_x[incrs_max]
+
+        pt_pos1.y = ( src->height )*0.5625 ; //pointa_y[incrs_max]
+        pt_pos2.x = ( ( src->height )*0.99-pointa_y[incrs_max])/k2+pointa_x[incrs_max] ;
+        pt_pos2.y = ( src->height )*0.99 ;
+        newline1.x = sym1_x ;
+        newline1.y = sym1_y ;
+        newline2.x = sym2_x ;
+        newline2.y = sym2_y ;
+        cvLine( src0, pt_pos1, pt_pos2, CV_RGB( 0,0,255 ), 2, 8 ) ;
+        cvLine( src0, newline1, newline2, CV_RGB( 0,255,50 ), 2, 8 ) ;
+
+
+        /***     Calculate the Mid line slope           ***/
+        if( ( ( src->width )*MIDLINE_X-van_x ) != 0 ) k_mid = ( src->height-van_y )/( ( src->width )*MIDLINE_X-van_x ) ;
+
+        else k_mid = 0 ;
+
+
+        /***     Warning     ***/
+        if( abs( k_mid ) < MIDLINE_SLOPE ) cnt_warning = Warning( src0, cnt_warning ) ;
+        else if( pointa_x[incrs_max] < ( src->width )*( MIDLINE_X+0.2 ) && pointa_x[incrs_max] >
+( src->width )*( MIDLINE_X-0.2 ) ) cnt_warning = Warning( src0,cnt_warning ) ;
+        else cnt_warning = 0 ;
+        }
+        else if(decrs_max != 0)
+        {
+            sym1_x = ( ( src->height )*0.5625-pointa_y[decrs_max] )/k1+pointa_x[decrs_max] ;
+            sym1_y = ( src->height )*0.5625 ;
+            sym2_x = ( ( src->height )*0.99-pointa_y[decrs_max] )/k1+pointa_x[decrs_max]+380 ;
+            sym2_y = ( src->height )*0.99 ;
+
+
+        /***     Calculate the Vanishing point            ***/
+        van_x = sym1_x ;
+        van_y = sym1_y ;
+        mes[0][p] = van_x ;
+        mes[1][p] = van_y ;
+
+
+                                                            36
+/*** Memory Filter ***/
+pre_cnt=cnt_filter ;// Check for invalid measurement
+
+
+cnt_filter += MemoryFilter(p,van_x_est,mes[0],0.5,10 ) ;
+cnt_filter += MemoryFilter(p,van_y_est,mes[1],0.01,10 ) ;
+
+
+if( pre_cnt==cnt_filter ) cnt_filter = 0 ;
+else if( cnt_filter>3 ){ van_x_est[DIS][p]=0;van_x_est[VEL][p] = 0 ; }
+// Initialize for continueous invalid measuremnet
+
+
+/*** Measurement update ***/
+van_x = van_x_est[DIS][p] ;
+van_y = van_y_est[DIS][p] ;
+fprintf( data,"%d\t%.3f\t%.3f\t%.3f\t%.3f\t%.3f\t%.3f\tDEC LINE\n",
+p,mes[0][p],mes[1][p],van_x_est[DIS][p],van_y_est[DIS][p],van_x_est[VEL][p],van_y_est[VEL][p] ) ;
+
+
+
+/***     Draw the Mid line          ***/
+mid_line1.x = ( src->width )*MIDLINE_X ;              mid_line1.y = ( src->height )*0.99 ;
+mid_line2.x = van_x ;                                  mid_line2.y = van_y ;
+cvLine( src0, mid_line1, mid_line2, CV_RGB( 255,188,0 ), 2, 8 ) ;
+
+
+/***     Draw the Lane       ***/
+pt_neg1.x = ( ( src->height )*0.5625-pointa_y[decrs_max])/k1+pointa_x[decrs_max] ;
+//pointa_x[decrs_max]
+pt_neg1.y = ( src->height )*0.5625 ;
+//pointa_y[decrs_max]
+pt_neg2.x = ( ( src->height )*0.99-pointa_y[decrs_max] )/k1+pointa_x[decrs_max] ;
+pt_neg2.y = ( src->height )*0.99 ;
+newline1.x = sym1_x ;
+newline1.y = sym1_y ;
+newline2.x = sym2_x ;
+newline2.y = sym2_y ;
+cvLine( src0, pt_neg1, pt_neg2, CV_RGB( 0,0,255 ), 2, 8 ) ;
+cvLine( src0, newline1, newline2, CV_RGB( 0,255,50 ), 2, 8 ) ;
+
+
+/***     Calculate the Mid line slope           ***/
+if( ( ( src->width )*MIDLINE_X-van_x ) != 0 ) k_mid = ( src->height-van_y )/( ( src->width )*MIDLINE_X-van_x ) ;
+
+else k_mid = 0 ;
+
+
+
+
+                                                    37
+               /***       Warning      ***/
+               if( abs( k_mid ) < MIDLINE_SLOPE ) cnt_warning = Warning( src0,cnt_warning ) ;
+               else if( pointa_x[decrs_max] < ( src->width )*( MIDLINE_X+0.2 ) && pointa_x[decrs_max] >
+( src->width )*( MIDLINE_X-0.2 ) ) cnt_warning = Warning( src0,cnt_warning ) ;
+               }
+           }
+           else
+           {
+               If( ++cnt_filter>3 ){ van_x_est[DIS][p]=0;van_x_est[VEL][p] = 0 ;}
+               else
+           {
+                   van_x_est[DIS][p] = van_x_est[DIS][p-1]+van_x_est[VEL][p-1]*Ts ;
+                   van_x_est[VEL][p] = van_x_est[VEL][p-1] ;}
+                   // Initialize for continueous invalid measuremnet
+                   fprintf(data,"%d\t0\t0\t%.3f\t%.3f\t%.3f\t%.3f\tNO LINE\n",
+               p,van_x_est[DIS][p],van_y_est[DIS][p],van_x_est[VEL][p],van_y_est[VEL][p]);
+
+               }
+
+
+    cvShowImage( "Source", src0 ) ;
+    cvReleaseImage( &src ) ;
+    cvReleaseImage( &roi ) ;
+    cvReleaseImage( &roi_sobel) ;
+    cvReleaseImage( &roi_canny) ;
+    cvReleaseMemStorage( &storage ) ;
+    p++;
+    }
+    if( cvWaitKey(Ts) >= 0 ) break ;
+    }
+    fclose(data);
+    cvDestroyAllWindows() ;
+    cvReleaseCapture( &capture ) ;
+
+
+    return 0;
+}
+
+
+
+
+                                                                     38
+2.   Window7에서의 OpenCV 설치 및 설정 방법
+
+가.   Requirements
+
+1.   Windows7 (32bit)
+
+2.   Visual Studio 2010
+
+3.   up-to-date opencv (2.4.6 version in DEC 2013)
+
+
+나.   Installation Sequence
+
+1.   최신 버젼의 OpenCV를 다운받고, 압축을 해제한다. 해당 가이드는 라이브러리
+     주소를 (C:\opencv 2.4.3) 기반으로 작성되었다. (OpenCV 다운로드 주소:
+     http://sourceforge.net/projects/opencvlibrary/)
+
+2.   [내컴퓨터] - [속성] - [고급 시스템 설정] - [환경변수] - [시스템변수]
+     - [새로만들기]
+
+
+
+
+                             그림 35. OpenCV 압축해제
+
+
+
+
+                          그림 36. 시스템 변수 새로 만들기
+
+
+
+
+                                       39
+3.   [시스템   변수]-    OPENCV_BUILD         (새로      만들기),   변수   값:   C:\opencv
+     2.4.3\build (Opencv설치 경로 + build 폴더)
+
+4.   [시스템    변수]-    Path     (편집),      기존에      변수가     존재하면,     변수   뒤에
+     (;%OPENCV_BUILD%\x86\vc10\bin;) 입력한다. 만약 없을 경우에는 새로운
+     변수를 작성한다.
+
+5.   Visual Studio 2010 실행 후 테스트용 콘솔, 프로젝트 파일 생성한다.
+
+
+
+
+                            그림 37. OpenCV_Build
+
+
+
+
+                                그림 38. Path
+
+
+
+
+                       그림 39. 프로젝트 파일 생성
+
+
+
+
+                                    40
+6.   속성관리자에서 [Debug | Win32] 클릭 후 [새 프로젝트 속성 시트 추가]를
+     클릭한다.
+
+7.   이름입력란에   OPENCV_DEBUG    를   입력하여   새    프로젝트   속성   시트를
+     추가하고 생성된 [OPENCV_DEBUG 우클릭] - [속성] - [C/C++] 클릭하여
+     추가 포함 디렉터리를 편집한다. $(OPENCV_BUILD)\include 입력 (디렉터리
+     주소란에 마우스를 올리면 나오는 화살표를 클릭하면 편집메뉴가 보인다.)
+
+
+
+
+                      그림 40. 속성 관리자
+
+
+
+
+                그림 41. OpenCV_Debug 속성페이지 1
+
+
+
+
+                             41
+8.   [링커]-[일반], 추가 라이브러리 디렉터리에서 편집한다.
+     $(OPENCV_BUILD)\x86\vc10\lib 입력
+
+9.   [링커]-[입력]-[추가            종속성]에        하단의          라이브러리를          추가한다.
+     opencv_core243d.lib,    opencv_imgproc243d.lib,      opencv_highgui243d.lib,
+     opencv_ml243d.lib,     opencv_video243d.lib,      opencv_features2d243d.lib,
+     opencv_calib3d243d.lib, (visual studio Release 버젼은 라이브러리 제목 끝의
+     d를 제외한다.) (해당 화면 캡쳐는 Opencv 2.4.6 버젼을 기준으로 하여
+     라이브러리 243d가 아닌 246d로 수정되었다.)
+
+
+
+
+                      그림 42. OpenCV_Debug 속성페이지 2
+
+
+
+
+                      그림 43. OpenCV_Debug 속성페이지 3
+
+
+
+
+                                      42
+10.   완료된 설정을 테스트하기 위해 헤더를 포함한 테스트 코딩을 실행시킨다.
+
+
+
+
+                    그림 44. Test Coding
+
+
+
+
+                  그림 45. Test Coding Image
+
+
+
+
+                            43
+

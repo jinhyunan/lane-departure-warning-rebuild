@@ -1,0 +1,51 @@
+{
+  "sample_id": "udacity_challenge",
+  "profile_id": "udacity_challenge_real_road_profile",
+  "video_path": "../legacy_rebuild/data/samples/udacity_challenge.mp4",
+  "resolution": {
+    "width": 1280,
+    "height": 720
+  },
+  "roi_policy": {
+    "type": "trapezoid",
+    "points_normalized": {
+      "bottom_left": [0.08, 0.95],
+      "bottom_right": [0.95, 0.95],
+      "top_left": [0.42, 0.58],
+      "top_right": [0.58, 0.58]
+    }
+  },
+  "expected_geometry": {
+    "lane_width_bottom_px_range": [380, 850],
+    "vanishing_y_px_range": [340, 470]
+  },
+  "golden_evaluation": {
+    "y_anchors_normalized": {
+      "bottom": 0.92,
+      "mid": 0.76,
+      "top": 0.60
+    },
+    "tolerance": {
+      "x_ratio": 0.03,
+      "min_px": 18,
+      "max_px": 45,
+      "top_relaxed_multiplier": 1.5
+    }
+  },
+  "usable_clip": {
+    "start_frame": 0,
+    "end_frame": 250,
+    "start_time_sec": 0.0,
+    "end_time_sec": 10.04,
+    "reason": "Public Udacity challenge clip is used as a higher-resolution real-road stress comparison."
+  },
+  "case_interval": {
+    "start_frame": 20,
+    "end_frame": 230,
+    "start_time_sec": 0.8,
+    "end_time_sec": 9.2,
+    "reason": "Curve, brightness variation, and road texture make this a stress comparison rather than a golden-labeled benchmark."
+  },
+  "golden_sampling": null,
+  "golden_frames": []
+}

@@ -1,0 +1,51 @@
+{
+  "sample_id": "udacity_solidYellowLeft",
+  "profile_id": "udacity_solidYellowLeft_real_road_profile",
+  "video_path": "../legacy_rebuild/data/samples/udacity_solidYellowLeft.mp4",
+  "resolution": {
+    "width": 960,
+    "height": 540
+  },
+  "roi_policy": {
+    "type": "trapezoid",
+    "points_normalized": {
+      "bottom_left": [0.08, 0.95],
+      "bottom_right": [0.95, 0.95],
+      "top_left": [0.42, 0.58],
+      "top_right": [0.58, 0.58]
+    }
+  },
+  "expected_geometry": {
+    "lane_width_bottom_px_range": [280, 620],
+    "vanishing_y_px_range": [250, 340]
+  },
+  "golden_evaluation": {
+    "y_anchors_normalized": {
+      "bottom": 0.92,
+      "mid": 0.76,
+      "top": 0.60
+    },
+    "tolerance": {
+      "x_ratio": 0.03,
+      "min_px": 18,
+      "max_px": 35,
+      "top_relaxed_multiplier": 1.5
+    }
+  },
+  "usable_clip": {
+    "start_frame": 0,
+    "end_frame": 680,
+    "start_time_sec": 0.0,
+    "end_time_sec": 27.24,
+    "reason": "Full public Udacity solidYellowLeft clip is used for real-road comparison video generation."
+  },
+  "case_interval": {
+    "start_frame": 80,
+    "end_frame": 560,
+    "start_time_sec": 3.2,
+    "end_time_sec": 22.4,
+    "reason": "Yellow left lane and white right lane are visible across the main highway section."
+  },
+  "golden_sampling": null,
+  "golden_frames": []
+}
