@@ -30,6 +30,7 @@ class RoadMap:
         self.city = path.name.split("____")[1].split("_")[0]
         polygons = []
         self.lanes = []
+        self.marked_neighbors = {}
         for lane in json.loads(path.read_text())["lane_segments"].values():
             if lane["lane_type"] != "VEHICLE":
                 continue
@@ -47,14 +48,20 @@ class RoadMap:
             if poly.is_empty or not poly.is_valid:
                 continue
             polygons.append(poly)
-            self.lanes.append((lane["is_intersection"], sides))
+            lane_id = lane["id"]
+            self.lanes.append((lane["is_intersection"], sides, lane_id))
+            self.marked_neighbors[lane_id] = {
+                lane[side + "_neighbor_id"]
+                for idx, side in enumerate(("left", "right"))
+                if sides[idx][2] and lane[side + "_neighbor_id"] is not None
+            }
         self.tree = STRtree(polygons)
 
     def classify(self, xyz, heading):
         point = Point(*xyz[:2])
         candidates = []
         for idx in self.tree.query(point, predicate="covered_by"):
-            intersection, sides = self.lanes[idx]
+            intersection, sides, lane_id = self.lanes[idx]
             distances = []
             for line, pts, paint in sides:
                 s = line.project(point)
@@ -68,17 +75,17 @@ class RoadMap:
                     break
                 distances.append((line.distance(point), paint))
             if len(distances) == 2:
-                candidates.append((intersection, distances))
+                candidates.append((intersection, distances, lane_id))
         if len(candidates) != 1:
-            return None, "ambiguous_or_unmapped"
-        intersection, distances = candidates[0]
+            return None, "ambiguous_or_unmapped", None
+        intersection, distances, lane_id = candidates[0]
         if intersection:
-            return None, "intersection"
+            return None, "intersection", None
         if any(painted and dist <= 0.90 for dist, painted in distances):
-            return True, "near"
+            return True, "near", lane_id
         if all(painted for _, painted in distances):
-            return False, "clear"
-        return None, "incomplete_markings"
+            return False, "clear", lane_id
+        return None, "incomplete_markings", lane_id
 
 
 def references(folder, stamps):
@@ -95,16 +102,35 @@ def references(folder, stamps):
         lo = np.searchsorted(times, t - 200_000_000)
         hi = np.searchsorted(times, t + 200_000_000, side="right") - 1
         if abs(times[idx] - t) > 20_000_000 or hi <= lo:
-            result.append((None, "no_pose"))
+            result.append((None, "no_pose", None))
             continue
         speed = np.linalg.norm(xyz[hi, :2] - xyz[lo, :2]) / ((times[hi] - times[lo]) * 1e-9)
         if speed < 2:
-            result.append((None, "low_speed"))
+            result.append((None, "low_speed", None))
             continue
         w, x, y, z = q[idx]
         heading = np.array([1 - 2 * (y * y + z * z), 2 * (x * y + w * z)])
         result.append(road.classify(xyz[idx], heading / np.linalg.norm(heading)))
-    return road.city, result
+    crossings = map_crossings(stamps, result, road.marked_neighbors)
+    return road.city, [(label, reason) for label, reason, _ in result], crossings
+
+
+def map_crossings(stamps, records, neighbors):
+    """Require sustained occupancy of reciprocal lateral neighbors across a painted line."""
+    crossings = []
+    for j in range(3, len(stamps) - 2):
+        prev, cur = records[j - 1], records[j]
+        if prev[0] is not True or cur[0] is not True or prev[2] == cur[2]:
+            continue
+        old, new = prev[2], cur[2]
+        if new not in neighbors[old] or old not in neighbors[new]:
+            continue
+        window = records[j - 3 : j + 3]
+        if [r[2] for r in window] != [old] * 3 + [new] * 3:
+            continue
+        if max(np.diff(stamps[j - 3 : j + 3])) <= 150_000_000:
+            crossings.append(stamps[j])
+    return crossings
 
 
 def extract(cache, partition):
@@ -128,9 +154,10 @@ def extract(cache, partition):
             k.startswith(f"datasets/av2/sensor/{partition}/{folder.name}/") for k in keys
         ):
             raise ValueError(f"Source split mismatch: {folder}")
-        city, refs = references(folder, stamps)
+        city, refs, crossings = references(folder, stamps)
         n = max((i + 1 for i, (ref, _) in enumerate(refs) if ref is not None), default=0)
         frames = []
+        scored_hashes = []
         for pos in range(0, n, 48):
             batch = stamps[pos : min(pos + 48, n)]
             imgs = [cv2.imread(str(folder / f"{t}.png")) for t in batch]
@@ -141,10 +168,21 @@ def extract(cache, partition):
             for j, (t, vec) in enumerate(zip(batch, pred, strict=True)):
                 label, reason = refs[pos + j]
                 frames.append([t, label, reason, observations(vec)])
+                if label is not None:
+                    scored_hashes.append(hashlib.sha256(imgs[j]).hexdigest())
         for t, (label, reason) in zip(stamps[n:], refs[n:], strict=True):
             assert label is None
             frames.append([t, None, reason, None])
-        clips.append({"log": folder.name, "split": partition, "city": city, "frames": frames})
+        clips.append(
+            {
+                "log": folder.name,
+                "split": partition,
+                "city": city,
+                "frames": frames,
+                "scored_input_sha256": scored_hashes,
+                "map_crossings": crossings,
+            }
+        )
     return {"weights_sha256": digest, "clips": clips}
 
 
@@ -156,11 +194,15 @@ def evaluate(clips, policy):
         gate = ProximityWarning(policy)
         previous = None
         states = []
+        crossed = set(clip.get("map_crossings", []))
         for stamp, label, reason, obs in clip["frames"]:
             if previous is not None and stamp - previous > 150_000_000:
                 gate = ProximityWarning(policy)
                 states.append((None, None))
             pred = gate.update(obs) if obs is not None else None
+            if stamp in crossed and label is True:
+                counts["map_crossings"] += 1
+                counts["active_at_crossing"] += int(pred is True)
             reasons[reason] += 1
             counts["samples"] += 1
             if label is not None:
@@ -170,6 +212,10 @@ def evaluate(clips, policy):
                 counts["negative_samples"] += 1
                 counts["negative_abstentions"] += int(pred is None)
                 counts["negative_alarm_samples"] += int(pred is True)
+                # Count all active intervals on negative samples as a sensitivity check,
+                # including those already active when a scored window begins.
+                if pred is True and (not states or states[-1] != (False, True)):
+                    counts["negative_active_runs"] += 1
                 if states and states[-1] == (False, False) and pred is True:
                     counts["confirmed_false_onsets"] += 1
             states.append((label, pred))
@@ -195,12 +241,15 @@ def evaluate(clips, policy):
         else None,
         "unmatched_episodes": counts["unmatched"],
         "negative_alarm_seconds": counts["negative_alarm_samples"] / 10,
+        "negative_active_runs_including_carry_in": counts["negative_active_runs"],
         "negative_abstention_seconds": counts["negative_abstentions"] / 10,
         "scored_abstention_seconds": counts["abstentions"] / 10,
         "hits": len(delays),
         "events": counts["events"],
         "misses": counts["events"] - len(delays),
         "median_matched_delay_seconds": median(delays) / 10 if delays else None,
+        "map_crossings": counts["map_crossings"],
+        "active_at_crossing": counts["active_at_crossing"],
         "sample_categories": dict(reasons),
     }
 
@@ -284,7 +333,24 @@ def main():
         hashes.add(data["weights_sha256"])
     if len(hashes) != 1 or len({c["log"] for c in clips}) != 1000 or len(clips) != 1000:
         raise ValueError("Incomplete or overlapping corpus")
+    # Exclude repeated decoded inputs from scored exposure, preserving causal history.
+    # First occurrence wins in a fixed source order before either policy is evaluated.
+    seen = set()
+    duplicates = 0
+    for c in clips:
+        fingerprints = iter(c["scored_input_sha256"])
+        for fr in c["frames"]:
+            if fr[1] is None:
+                continue
+            fingerprint = next(fingerprints)
+            if fingerprint in seen:
+                fr[1:3] = [None, "duplicate_input"]
+                duplicates += 1
+            seen.add(fingerprint)
+        if next(fingerprints, None) is not None:
+            raise ValueError("Unaligned image fingerprints")
     report = summarize({"clips": clips})
+    report["excluded_exact_duplicate_scored_inputs"] = duplicates
     (args.out / "av2-report.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report["overall"], indent=2))
 

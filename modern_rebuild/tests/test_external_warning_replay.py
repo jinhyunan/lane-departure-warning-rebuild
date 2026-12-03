@@ -20,6 +20,9 @@ def lane(y, mark="DASHED_WHITE"):
         return [{"x": x, "y": y + offset, "z": 0} for x in (0, 10)]
 
     return {
+        "id": y,
+        "left_neighbor_id": None,
+        "right_neighbor_id": None,
         "lane_type": "VEHICLE",
         "is_intersection": False,
         "left_lane_boundary": side(2),
@@ -54,3 +57,15 @@ def test_new_alarm_requires_observed_negative_predecessor():
     assert report["negative_seconds"] == 0.5
     assert report["confirmed_false_onsets"] == 1
     assert report["negative_alarm_seconds"] == 0.3
+    assert report["negative_active_runs_including_carry_in"] == 2
+
+
+def test_crossing_requires_painted_lateral_neighbors_and_stable_occupancy():
+    from audit_av2_warnings import map_crossings
+
+    stamps = [i * 100_000_000 for i in range(6)]
+    records = [(True, "near", n) for n in (1, 1, 1, 2, 2, 2)]
+    neighbors = {1: {2}, 2: {1}}
+    assert map_crossings(stamps, records, neighbors) == [300_000_000]
+    assert map_crossings(stamps, records, {1: set(), 2: set()}) == []
+    assert map_crossings(stamps[:-1], records[:-1], neighbors) == []

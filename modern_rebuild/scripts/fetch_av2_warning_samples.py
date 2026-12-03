@@ -113,7 +113,7 @@ def main():
                 from audit_av2_warnings import references
 
                 stamps = [int(Path(k).stem) for k in keys]
-                _, labels = references(folder, stamps)
+                _, labels, _ = references(folder, stamps)
                 cutoff = max(
                     (j + 1 for j, (ref, _) in enumerate(labels) if ref is not None), default=0
                 )
