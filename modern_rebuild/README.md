@@ -210,3 +210,27 @@ clip separation and decoded pixel overlap. Drive-session independence is unknown
 The 64 test clips were previously scored in the RowCNN pilot and can be used
 for a paired comparison. The exact membership and manifest hashes are in
 [data/splits/tusimple_resnet18.json](data/splits/tusimple_resnet18.json).
+
+### Full TuSimple and VIL-100 for ResNet-18
+
+The combined manifests use the full labeled TuSimple image set and a road-grouped selection from VIL-100. Resolve each `raw_file` and optional `annotation_file` and `mask_file` against `data/samples/`. Rows carry original image dimensions, a dataset name, a video identifier, and pixel coordinates in `lanes` at the heights in `h_samples`. A value of `-2` marks a missing coordinate. Read each image at its recorded size and transform coordinates with the image.
+
+TuSimple keeps its original coordinates and official test membership. Pilot assignments are recorded in `pilot_split`. Seven training-source records have pixel-identical copies in the official test set, including one former pilot training image. The expanded manifests retain their test copies and omit their training-source copies. Evaluate newly trained models against this split. A checkpoint previously trained on the omitted pilot image has seen that test example. VIL-100 coordinates use the midpoint of each continuous lane-mask span at roughly 72 heights. Missing and disconnected spans are marked unknown. The released JSON declares 1920×1080 even for some smaller JPEGs. Sampling matching-resolution masks gives targets in the actual image coordinates. Rows preserve palette IDs and link to both the native JSON and the mask. Lower anchors may lie outside the annotated portion of a frame. Mask these missing targets during training. The manifests carry all lane instances, including adjacent lanes.
+
+The VIL-100 test partition uses all 20 official test videos. Training-source trims sharing any test `RoadNNN` identifier are listed in `excluded_vil100.txt`. Validation uses Road022 and Road031 from the remaining training source. This local split is more restrictive than the authors' trim-level split. Report results by dataset and video because consecutive VIL-100 frames are correlated. [Split counts and manifest hashes](data/splits/resnet18_multisource.json)
+
+From `modern_rebuild`, with Python 3.12 and a RAR-capable bsdtar:
+
+~~~bash
+pip install -e '.[datasets,detector]'
+python scripts/prepare_tusimple_full_images.py
+mkdir -p data/samples/vil100
+curl -fLsS --retry 3 \
+  'https://drive.usercontent.google.com/download?id=1EqdCV-8QKccQ0m3mSd7HuEPefTK7dzXS&export=download&confirm=t' \
+  -o data/samples/vil100/dataset.rar
+echo '8a317afd77be84b7cad8baee8edfb20e25d0ea521ce53b244a8a9281cfd4ae0d  data/samples/vil100/dataset.rar' | shasum -a 256 -c -
+bsdtar -xf data/samples/vil100/dataset.rar -C data/samples/vil100
+python scripts/prepare_vil100_resnet18.py
+~~~
+
+Use the generated `data/samples/resnet18_multisource/{train,val,test}.jsonl`. Images, masks and archives stay local. [TuSimple official download notice](https://github.com/TuSimple/tusimple-benchmark/issues/3) · [VIL-100 authors' release](https://github.com/yujun0-0/MMA-Net/tree/main/dataset)

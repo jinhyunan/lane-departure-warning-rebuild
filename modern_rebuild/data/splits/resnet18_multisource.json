@@ -1,0 +1,149 @@
+{
+  "vil100": {
+    "test": {
+      "roads": [
+        "Road001",
+        "Road005",
+        "Road010",
+        "Road015",
+        "Road017",
+        "Road018",
+        "Road023",
+        "Road024",
+        "Road026",
+        "Road027",
+        "Road028",
+        "Road029",
+        "Road033",
+        "Road036"
+      ],
+      "videos": 20,
+      "frames": 2000,
+      "empty_sampled_lane_sets": 40
+    },
+    "val": {
+      "roads": [
+        "Road022",
+        "Road031"
+      ],
+      "videos": 6,
+      "frames": 600,
+      "empty_sampled_lane_sets": 18
+    },
+    "train": {
+      "roads": [
+        "Road002",
+        "Road003",
+        "Road006",
+        "Road009",
+        "Road011",
+        "Road012",
+        "Road013",
+        "Road014",
+        "Road030",
+        "Road034"
+      ],
+      "videos": 26,
+      "frames": 2600,
+      "empty_sampled_lane_sets": 0
+    }
+  },
+  "combined": {
+    "test": {
+      "frames": 4782,
+      "sha256": "78cc6bf2bdf8ba235af9e2c9466152199eea3d56c73401530610a28bd354e74b"
+    },
+    "val": {
+      "frames": 1324,
+      "sha256": "78d367972b6818d1b737919f32d4f7afc5f9db9ceef493f43874aac365387a49"
+    },
+    "train": {
+      "frames": 5495,
+      "sha256": "da4ec531712b99e285fb844e22c9604e206f512f4aff151b37cd9e7493c22f4f"
+    }
+  },
+  "excluded_vil100_frames": 4800,
+  "tusimple": {
+    "train": 2895,
+    "val": 724,
+    "test": 2782
+  },
+  "excluded_cross_split_aliases": [
+    {
+      "path": "tusimple/clips/0531/1492628365714746456/20.jpg",
+      "split": "val",
+      "reason": "identical_pixels",
+      "retained": [
+        "test",
+        "tusimple/clips/0530/1492628365714746456_0/20.jpg"
+      ]
+    },
+    {
+      "path": "tusimple/clips/0531/1492636457679073181/20.jpg",
+      "split": "val",
+      "reason": "identical_pixels",
+      "retained": [
+        "test",
+        "tusimple/clips/0530/1492636457679073181_0/20.jpg"
+      ]
+    },
+    {
+      "path": "tusimple/clips/0531/1492627478052569489/20.jpg",
+      "split": "train",
+      "reason": "identical_pixels",
+      "retained": [
+        "test",
+        "tusimple/clips/0530/1492627478052569489_0/20.jpg"
+      ]
+    },
+    {
+      "path": "tusimple/clips/0531/1492628919380871291/20.jpg",
+      "split": "train",
+      "reason": "identical_pixels",
+      "retained": [
+        "test",
+        "tusimple/clips/0530/1492628919380871291_0/20.jpg"
+      ]
+    },
+    {
+      "path": "tusimple/clips/0531/1492636334419830084/20.jpg",
+      "split": "train",
+      "reason": "identical_pixels",
+      "retained": [
+        "test",
+        "tusimple/clips/0530/1492636334419830084_0/20.jpg"
+      ]
+    },
+    {
+      "path": "tusimple/clips/0531/1492721509343139518/20.jpg",
+      "split": "train",
+      "reason": "identical_pixels",
+      "retained": [
+        "test",
+        "tusimple/clips/0530/1492721509343139518_0/20.jpg"
+      ]
+    },
+    {
+      "path": "tusimple/clips/0531/1492723148188631619/20.jpg",
+      "split": "train",
+      "reason": "identical_pixels",
+      "retained": [
+        "test",
+        "tusimple/clips/0530/1492723148188631619_0/20.jpg"
+      ]
+    }
+  ],
+  "excluded_by_road": {
+    "Road001": 700,
+    "Road010": 200,
+    "Road015": 400,
+    "Road017": 700,
+    "Road018": 700,
+    "Road026": 300,
+    "Road027": 400,
+    "Road028": 400,
+    "Road029": 400,
+    "Road033": 400,
+    "Road036": 200
+  }
+}
