@@ -234,3 +234,30 @@ python scripts/prepare_vil100_resnet18.py
 ~~~
 
 Use the generated `data/samples/resnet18_multisource/{train,val,test}.jsonl`. Images, masks and archives stay local. [TuSimple official download notice](https://github.com/TuSimple/tusimple-benchmark/issues/3) · [VIL-100 authors' release](https://github.com/yujun0-0/MMA-Net/tree/main/dataset)
+
+### Front-camera temporal experiment
+
+Three estimators predict the two ego boundaries at 13 image heights. A uses one frame, B blends A with bounded extrapolation from two earlier coordinate estimates, and C combines four spatial feature maps with a ConvGRU residual. The ResNet-18 ImageNet backbone is frozen in all three. The small prediction heads were trained on the Mac using PyTorch MPS. Each output includes a horizontal coordinate and a score for the presence of a reference at that height. These scores have not been calibrated as probabilities of being geometrically correct.
+
+From `modern_rebuild`, generate the multisource manifests above and run:
+
+~~~bash
+pip install -e '.[front-camera,detector]'
+python scripts/train_front_camera.py
+python scripts/render_front_camera.py ../legacy_rebuild/data/samples/udacity_solidWhiteRight.mp4 outputs/front_camera/udacity.mp4
+~~~
+
+Rendering uses the included heads and downloads the standard torchvision ResNet-18 weights on first use. To use a new training run, add `--weights outputs/front_camera/heads.pt`. Inference consumes only past and current frames. The first three output frames warm up the history. Use `--stride` to adjust the sampling interval for another video.
+
+A trained on 5,495 images. C learned its temporal correction on 2,522 four-frame windows from 26 VIL-100 training clips; A's weights stayed fixed. Windows require consecutive annotated samples in the same clip. The 582 validation windows select C's epoch and B's blend. The 1,940 test windows come from 20 held-out clips. A and C each ran eight epochs; validation selected epochs 7 and 1. We applied the same fixed gray rectangle to the current frame in 25% of training samples, with clean history. The artificial obstruction test measures short interruptions under this familiar mask and location.
+
+| Test subset | Valid coordinates | A | B | C | C with current frame repeated |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original image | 22,611 | 28.00% | 28.01% | 28.69% | 28.56% |
+| Original image, native lane-level occlusion flag | 11,688 | 31.52% | 31.68% | 32.22% | 32.09% |
+| Covered image, coordinates inside rectangle | 7,551 | 49.24% | 51.37% | 50.95% | 49.98% |
+| Original image, coordinate moved more than 3% of width across the window | 671 | 6.26% | 6.71% | 7.15% | 6.86% |
+
+The numerator counts a reported coordinate (presence score at least 0.5) within 3% of image width of the label. All valid labeled coordinates enter the denominator. Native occlusion is annotated per lane, so the corresponding row includes visible points on partially occluded lanes. The motion subset covers changes in image coordinates. Fork-specific recovery delay still needs labeled fork events. Splits and checkpoints were fixed before reporting test comparisons. B's strongest positive validation weight was 0.25, although 0 scored higher. C exceeded A on 13 of 20 original clips. Repeating the current frame for C narrows the original-image difference to 0.13 percentage points attributable to changing the history input. No departure-event metric was measured.
+
+[Full metrics, coordinate errors, coverage and per-video results](../docs/portfolio/front_camera_metrics.json)

@@ -16,3 +16,4 @@ modern_rebuild/outputs/*.csv
 modern_rebuild/outputs/*.mp4
 modern_rebuild/outputs/*.png
 modern_rebuild/outputs/evidence_frames/raw/**
+modern_rebuild/outputs/front_camera/

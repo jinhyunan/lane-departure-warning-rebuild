@@ -13,6 +13,7 @@ dependencies = []
 [project.optional-dependencies]
 datasets = ["Pillow>=10", "remotezip>=0.12,<1", "requests>=2.32,<3"]
 cnn = ["torch>=2.5,<3"]
+front-camera = ["torch>=2.5,<3", "torchvision>=0.20,<1"]
 dev = [
   "pytest>=8.0",
   "ruff>=0.5",
