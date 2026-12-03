@@ -1,0 +1,511 @@
+1
+00:00:00,100 --> 00:00:01,837
+Where is our lane in this picture?
+
+2
+00:00:01,837 --> 00:00:05,515
+Let's start with the geometry in the original twenty thirteen algorithm.
+
+3
+00:00:05,967 --> 00:00:08,684
+The first step removes the sky and distant background.
+
+4
+00:00:08,684 --> 00:00:12,207
+Most painted boundaries we can use are in the lower part of the image.
+
+5
+00:00:12,667 --> 00:00:15,010
+A stripe changes brightness on each side.
+
+6
+00:00:15,010 --> 00:00:19,068
+Canny traces those changes, leaving thin edge pixels for the next step.
+
+7
+00:00:19,533 --> 00:00:22,604
+Each edge pixel votes for lines that pass through it.
+
+8
+00:00:22,604 --> 00:00:26,139
+In this frame, the transform returns thirty-seven candidates.
+
+9
+00:00:26,600 --> 00:00:29,887
+Slope and position narrow the candidates to two boundaries.
+
+10
+00:00:29,887 --> 00:00:35,403
+The original code filters their intersection over time and warns after two consecutive risk frames.
+
+11
+00:00:35,867 --> 00:00:39,457
+Instead of tracking a whole line, take three horizontal slices.
+
+12
+00:00:39,457 --> 00:00:43,388
+The horizontal coordinate at each height gives three points per side.
+
+13
+00:00:43,867 --> 00:00:46,844
+The brightest column in this strip is near the left edge.
+
+14
+00:00:46,844 --> 00:00:49,298
+Is that really the marking we wanted to follow?
+
+15
+00:00:49,767 --> 00:00:54,063
+Even after the learned correction, the predicted position is thirty-six pixels.
+
+16
+00:00:54,063 --> 00:00:56,293
+The reference is three hundred sixty-two.
+
+17
+00:00:56,293 --> 00:00:58,197
+The starting point was too far off.
+
+18
+00:00:58,667 --> 00:01:02,606
+On synthetic roads, a side passed only if all three points were correct.
+
+19
+00:01:02,606 --> 00:01:05,833
+One hundred fifteen of one hundred fifty-four sides passed.
+
+20
+00:01:06,300 --> 00:01:10,430
+On nine real road images, none of the eighteen sides passed that same test.
+
+21
+00:01:10,430 --> 00:01:13,293
+Could we learn the appearance of the marking itself?
+
+22
+00:01:13,767 --> 00:01:16,439
+The row network reads strips eleven pixels tall.
+
+23
+00:01:16,439 --> 00:01:20,112
+Flipping the right strip lets the same filters work on both sides.
+
+24
+00:01:20,567 --> 00:01:24,972
+At every position, multiply the local patch by the same weights and add the results.
+
+25
+00:01:24,972 --> 00:01:29,901
+Training changes those weights so the filter can recognize a pattern anywhere along the strip.
+
+26
+00:01:30,367 --> 00:01:34,233
+The first convolution spans seven columns, the second spans five.
+
+27
+00:01:34,233 --> 00:01:38,160
+The last layer turns the features at each location into one score.
+
+28
+00:01:38,633 --> 00:01:40,474
+Each row picks its highest score.
+
+29
+00:01:40,474 --> 00:01:44,210
+The model draws a side only when all three rows pass the threshold.
+
+30
+00:01:44,210 --> 00:01:47,166
+Watch the points disappear when the evidence weakens.
+
+31
+00:01:47,633 --> 00:01:55,599
+After training on two hundred fifty-six real images, the number of sides with all three points correct rose from forty to fifty-five on held-out TuSimple footage.
+
+32
+00:01:56,067 --> 00:01:59,246
+On the Udacity sample, just one of eighteen sides passed.
+
+33
+00:01:59,246 --> 00:02:02,146
+A gain on one camera did not carry over to the next.
+
+34
+00:02:02,600 --> 00:02:05,983
+Next we read the current frame together with its three predecessors.
+
+35
+00:02:05,983 --> 00:02:08,222
+The target is the lane at the current moment.
+
+36
+00:02:08,700 --> 00:02:11,856
+ResNet eighteen has four stages with two basic blocks each.
+
+37
+00:02:11,856 --> 00:02:16,403
+As the image moves through them, the feature maps shrink and the channel count grows.
+
+38
+00:02:16,867 --> 00:02:18,940
+One path applies two convolutions.
+
+39
+00:02:18,940 --> 00:02:21,563
+The shortcut carries the input around them.
+
+40
+00:02:21,563 --> 00:02:25,222
+Adding the paths lets the block learn a change to the input.
+
+41
+00:02:25,700 --> 00:02:27,440
+We freeze the pretrained backbone.
+
+42
+00:02:27,440 --> 00:02:32,302
+Each image becomes five hundred twelve feature maps, only four cells high and seven cells wide.
+
+43
+00:02:32,767 --> 00:02:34,998
+A lane-specific head replaces the classifier.
+
+44
+00:02:34,998 --> 00:02:39,362
+It predicts twenty-six horizontal coordinates, plus one visibility score for each point.
+
+45
+00:02:39,833 --> 00:02:42,883
+The convolutional recurrent unit updates a spatial memory.
+
+46
+00:02:42,883 --> 00:02:47,457
+Its gates control how much earlier state to retain and how much new information to add.
+
+47
+00:02:47,933 --> 00:02:50,936
+The single-frame model reached twenty-eight percent recall.
+
+48
+00:02:50,936 --> 00:02:54,906
+Adding three earlier frames brought it to twenty-eight point six nine percent.
+
+49
+00:02:55,367 --> 00:02:59,750
+Repeating the current frame four times still gave twenty-eight point five six percent.
+
+50
+00:02:59,750 --> 00:03:02,809
+Distinct earlier frames added little under these conditions.
+
+51
+00:03:03,267 --> 00:03:04,498
+Now change the output.
+
+52
+00:03:04,498 --> 00:03:10,597
+Instead of regressing one coordinate directly, predict which horizontal bin contains the lane at each height.
+
+53
+00:03:11,067 --> 00:03:14,477
+The model produces a separate distribution for each side and height.
+
+54
+00:03:14,477 --> 00:03:17,688
+Following its peaks down the image traces the shape of the lane.
+
+55
+00:03:18,167 --> 00:03:22,769
+For a visible point, spread the target probability around its labeled position.
+
+56
+00:03:22,769 --> 00:03:25,565
+For a missing lane, assign it to a separate bin.
+
+57
+00:03:25,565 --> 00:03:28,885
+Cross entropy pulls the network toward that distribution.
+
+58
+00:03:29,367 --> 00:03:34,346
+At inference we take a weighted average over five bins around the strongest peak.
+
+59
+00:03:34,346 --> 00:03:37,050
+That gives a coordinate between bin centers.
+
+60
+00:03:37,533 --> 00:03:39,786
+Here are those predictions on actual footage.
+
+61
+00:03:39,786 --> 00:03:43,241
+The model decides visibility independently for every side and height.
+
+62
+00:03:43,700 --> 00:03:49,013
+Recall rose to seventy-six point three nine percent after changing the architecture and training together.
+
+63
+00:03:49,013 --> 00:03:51,770
+Adding motion alignment made little further difference.
+
+64
+00:03:52,233 --> 00:03:54,222
+We recorded each experiment in Git.
+
+65
+00:03:54,222 --> 00:03:59,563
+In round one, a lower learning rate improved precision while retaining the correct detections.
+
+66
+00:03:59,563 --> 00:04:00,927
+We kept that checkpoint.
+
+67
+00:04:01,400 --> 00:04:05,452
+Suppressing weak peaks slightly increased correct detections, but precision fell.
+
+68
+00:04:05,452 --> 00:04:08,004
+Round three therefore started again from round one.
+
+69
+00:04:08,467 --> 00:04:13,489
+We varied brightness and contrast in training, then selected a threshold on validation footage.
+
+70
+00:04:13,489 --> 00:04:15,075
+Both acceptance checks passed.
+
+71
+00:04:15,533 --> 00:04:18,907
+Neither of the last two candidates beat round three on precision.
+
+72
+00:04:18,907 --> 00:04:21,606
+Five experiments changed the accepted weights twice.
+
+73
+00:04:22,067 --> 00:04:25,350
+Compare the two checkpoints on exactly the same frames.
+
+74
+00:04:25,350 --> 00:04:28,156
+Green marks the left side and orange the right.
+
+75
+00:04:28,156 --> 00:04:32,336
+Points disappear when a prediction falls below that model's threshold.
+
+76
+00:04:32,800 --> 00:04:38,696
+On VIL one hundred, F one rose from sixty-one point six four to sixty-nine point three two percent.
+
+77
+00:04:38,696 --> 00:04:41,853
+TuSimple F one also rose, but recall dipped slightly.
+
+78
+00:04:42,333 --> 00:04:45,667
+We can now place lane points more accurately on one benchmark.
+
+79
+00:04:45,667 --> 00:04:48,571
+What happens when those coordinates trigger a warning?
+
+80
+00:04:48,571 --> 00:04:52,013
+Let's replay the alerts, then measure them on independent roads.
+
+81
+00:04:52,455 --> 00:04:56,791
+Finding the lane and warning the driver at the right moment are two different problems.
+
+82
+00:04:56,791 --> 00:04:59,532
+Let's follow a warning from a road image to a decision.
+
+83
+00:04:59,922 --> 00:05:02,290
+The original algorithm picked lines from edges.
+
+84
+00:05:02,290 --> 00:05:05,464
+The heatmap now predicts marking positions at thirteen heights.
+
+85
+00:05:05,464 --> 00:05:08,336
+Both warning policies use exactly the same model weights.
+
+86
+00:05:08,722 --> 00:05:11,289
+These clips have lane markings labeled by people.
+
+87
+00:05:11,289 --> 00:05:13,071
+They have no departure timestamps.
+
+88
+00:05:13,071 --> 00:05:19,306
+Our proxy event starts when a marking comes within twelve percent of the image width from the center at the chosen row.
+
+89
+00:05:19,688 --> 00:05:21,950
+Each reference interval can match one alarm.
+
+90
+00:05:21,950 --> 00:05:24,828
+An extra alarm during that interval counts as unmatched.
+
+91
+00:05:24,828 --> 00:05:28,734
+Frames with insufficient reference geometry stay outside the scoring window.
+
+92
+00:05:29,122 --> 00:05:32,036
+We compared five policy families on validation drives.
+
+93
+00:05:32,036 --> 00:05:37,488
+The selected rule waits for three consecutive near samples, then uses a slightly wider exit boundary.
+
+94
+00:05:37,488 --> 00:05:40,511
+Every decision uses only observations already available.
+
+95
+00:05:40,922 --> 00:05:43,081
+Watch the two policies on the same drive.
+
+96
+00:05:43,081 --> 00:05:44,978
+Both see the same marking estimates.
+
+97
+00:05:44,978 --> 00:05:47,085
+This road clip illustrates the behavior.
+
+98
+00:05:47,085 --> 00:05:49,772
+The scores come from a separate set of test drives.
+
+99
+00:05:50,155 --> 00:05:52,481
+This timeline comes from a held-out road.
+
+100
+00:05:52,481 --> 00:05:55,489
+The original policy issued six unmatched alerts here.
+
+101
+00:05:55,489 --> 00:06:00,766
+The new rule removed all six, but both policies missed the two reference events on this clip.
+
+102
+00:06:01,155 --> 00:06:04,870
+Across the scored test footage, unmatched alarms fell from nine to three.
+
+103
+00:06:04,870 --> 00:06:07,517
+Both policies detected four of six reference events.
+
+104
+00:06:07,517 --> 00:06:11,232
+Median onset delay rose from fifty to two hundred and fifty milliseconds.
+
+105
+00:06:11,622 --> 00:06:15,868
+Only sixty of two hundred test seconds had enough reference geometry to score.
+
+106
+00:06:15,868 --> 00:06:19,515
+We reduced repeated proximity alerts at a measurable cost in delay.
+
+107
+00:06:19,515 --> 00:06:24,687
+Real departure performance now needs longer drives labeled for crossing time and driver intent.
+
+108
+00:06:25,588 --> 00:06:27,882
+The pilot had sixty scorable seconds.
+
+109
+00:06:27,882 --> 00:06:35,195
+This time, we froze both warning rules and tested every one of a thousand Argoverse driving logs across six US cities.
+
+110
+00:06:35,195 --> 00:06:37,302
+None were used to train the model.
+
+111
+00:06:37,655 --> 00:06:40,141
+Recorded time and negative exposure are different.
+
+112
+00:06:40,141 --> 00:06:43,769
+We matched moving vehicle poses to lane boundaries on an independent map.
+
+113
+00:06:43,769 --> 00:06:47,349
+A clear reference requires both marked boundaries to be far enough away.
+
+114
+00:06:47,722 --> 00:06:51,698
+We counted new alarms that started on consecutive clear reference samples.
+
+115
+00:06:51,698 --> 00:06:53,901
+The immediate policy triggered 683 times.
+
+116
+00:06:53,901 --> 00:06:58,361
+The three-sample confirmation rule triggered 275 times on exactly the same footage.
+
+117
+00:06:58,722 --> 00:06:59,688
+What did that cost?
+
+118
+00:06:59,688 --> 00:07:05,029
+Out of 141 mapped proximity intervals, the immediate rule detected 89, and the selected rule detected 61.
+
+119
+00:07:05,029 --> 00:07:10,980
+We separately checked whether each warning was active when the vehicle position crossed into an adjacent mapped lane.
+
+120
+00:07:11,355 --> 00:07:13,982
+The city breakdown shows where the onsets occurred.
+
+121
+00:07:13,982 --> 00:07:17,124
+Each city contributed a different amount of scorable driving.
+
+122
+00:07:17,124 --> 00:07:21,142
+The report includes the negative exposure and the rate per hour for each city.
+
+123
+00:07:21,522 --> 00:07:25,153
+We also expanded the original image-based replay to sixty-six clips.
+
+124
+00:07:25,153 --> 00:07:29,959
+Unmatched alarms fell from sixteen to four, and both rules matched seven of eleven events.
+
+125
+00:07:29,959 --> 00:07:32,896
+Unintended departures still require independent labels.
+
+126
+00:07:33,721 --> 00:07:36,975
+Better lane points and timely warnings are separate tests.
+
+127
+00:07:36,975 --> 00:07:42,303
+Waiting for three observations cut false alarms, but missed twenty-eight additional approaches.
+
+128
+00:07:42,303 --> 00:07:46,566
+On this evidence, we would hold the warning rule back from real driving use.
