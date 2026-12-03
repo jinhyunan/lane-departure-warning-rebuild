@@ -1,0 +1,134 @@
+{
+  "dataset": "VIL-100 validation",
+  "frames": 582,
+  "videos": 6,
+  "weights_sha256": "ddaa77d7cf97e60110bb4ac2da7a0ab08448a8c7bf694d171068fabec02128ab",
+  "manifest_sha256": "78d367972b6818d1b737919f32d4f7afc5f9db9ceef493f43874aac365387a49",
+  "thresholds": {
+    "0.1": {
+      "hits": 8246,
+      "wrong_location": 734,
+      "without_reference": 2810,
+      "missed": 0,
+      "precision": 0.6994062765055131,
+      "recall": 0.9182628062360801,
+      "f1": 0.7940298507462686
+    },
+    "0.2": {
+      "hits": 8228,
+      "wrong_location": 678,
+      "without_reference": 2222,
+      "missed": 74,
+      "precision": 0.7393961179007909,
+      "recall": 0.9162583518930958,
+      "f1": 0.8183807439824945
+    },
+    "0.3": {
+      "hits": 8165,
+      "wrong_location": 571,
+      "without_reference": 1852,
+      "missed": 244,
+      "precision": 0.7711560256894597,
+      "recall": 0.9092427616926503,
+      "f1": 0.8345257563368765
+    },
+    "0.4": {
+      "hits": 8073,
+      "wrong_location": 501,
+      "without_reference": 1285,
+      "missed": 406,
+      "precision": 0.8188457247185313,
+      "recall": 0.8989977728285078,
+      "f1": 0.8570518605021498
+    },
+    "0.5": {
+      "hits": 7944,
+      "wrong_location": 449,
+      "without_reference": 893,
+      "missed": 587,
+      "precision": 0.855481369804006,
+      "recall": 0.8846325167037862,
+      "f1": 0.8698127668893025
+    },
+    "0.6": {
+      "hits": 7795,
+      "wrong_location": 402,
+      "without_reference": 585,
+      "missed": 783,
+      "precision": 0.887611022546117,
+      "recall": 0.8680400890868597,
+      "f1": 0.8777164733701159
+    },
+    "0.7": {
+      "hits": 7613,
+      "wrong_location": 337,
+      "without_reference": 375,
+      "missed": 1030,
+      "precision": 0.9144744744744745,
+      "recall": 0.8477728285077951,
+      "f1": 0.879861311759607
+    },
+    "0.8": {
+      "hits": 7397,
+      "wrong_location": 264,
+      "without_reference": 228,
+      "missed": 1319,
+      "precision": 0.9376346812016733,
+      "recall": 0.8237193763919822,
+      "f1": 0.8769933013219515
+    },
+    "0.9": {
+      "hits": 7025,
+      "wrong_location": 185,
+      "without_reference": 113,
+      "missed": 1770,
+      "precision": 0.9593062952341936,
+      "recall": 0.782293986636971,
+      "f1": 0.8618045758449365
+    }
+  },
+  "audit_at_0.5": {
+    "per_video": {
+      "0_Road031_Trim001_frames": {
+        "on_expected_mask": 6
+      },
+      "1269_Road022_Trim002_frames": {
+        "outside_labeled_lane": 614,
+        "on_expected_mask": 4
+      },
+      "6_Road022_Trim001_frames": {
+        "outside_labeled_lane": 269
+      }
+    },
+    "examples": [
+      {
+        "video": "0_Road031_Trim001_frames",
+        "image": "vil100/dataset/VIL100/JPEGImages/0_Road031_Trim001_frames/00084.jpg",
+        "x": 484,
+        "y": 298,
+        "mask_id": 1,
+        "category": "on_expected_mask"
+      },
+      {
+        "video": "1269_Road022_Trim002_frames",
+        "image": "vil100/dataset/VIL100/JPEGImages/1269_Road022_Trim002_frames/00009.jpg",
+        "x": 1858,
+        "y": 799,
+        "mask_id": 0,
+        "category": "outside_labeled_lane"
+      },
+      {
+        "video": "6_Road022_Trim001_frames",
+        "image": "vil100/dataset/VIL100/JPEGImages/6_Road022_Trim001_frames/00039.jpg",
+        "x": 850,
+        "y": 799,
+        "mask_id": 0,
+        "category": "outside_labeled_lane"
+      }
+    ],
+    "total": {
+      "on_expected_mask": 10,
+      "outside_labeled_lane": 883
+    }
+  }
+}

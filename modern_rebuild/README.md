@@ -280,3 +280,9 @@ python scripts/render_lane_heatmap.py ../legacy_rebuild/data/samples/udacity_sol
 ~~~
 
 The renderer uses the included weights. For a fresh run pass `--weights outputs/front_camera/heatmap/deployment.pt`. It draws both current-frame and flow-aligned estimates. [Measurements and validation history](../docs/portfolio/lane_heatmap_metrics.json)
+
+### Trunk-based model experiments
+
+Start each experiment from the current `main` on a short-lived `exp/<hypothesis>` branch. Record the baseline, validation manifest, hypothesis and decision. Merge reproducible findings into main even when a candidate does not earn promotion. Select deployment weights and thresholds separately from merging the experiment code. Reserve test evaluation for a candidate selected on validation.
+
+The first experiment sweeps the current heatmap's reporting threshold on the VIL-100 validation videos and checks predictions without a derived reference against the native palette mask. Run `python scripts/audit_heatmap_validation.py` from this directory. It produces a report and review image in `outputs/front_camera/validation_audit/`. A point outside the annotated mask can reflect either an unsupported prediction or missing annotation. Raising the threshold to 0.7 improves validation F1 but lowers recall, so the deployed threshold stays at 0.5 for the fixed-recall objective. [Audit results](../docs/portfolio/heatmap_validation_audit.json)
