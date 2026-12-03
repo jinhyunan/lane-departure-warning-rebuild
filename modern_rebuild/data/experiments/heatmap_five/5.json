@@ -1,0 +1,77 @@
+{
+  "round": 5,
+  "recipe": "narrow-location",
+  "parent": "data/experiments/heatmap_five/3.pt",
+  "parent_sha256": "56917d54ada98cc392c834fc52d85bbface1f8800964a5a1700333d98850591f",
+  "train_manifest": "da4ec531712b99e285fb844e22c9604e206f512f4aff151b37cd9e7493c22f4f",
+  "validation_manifest": "78d367972b6818d1b737919f32d4f7afc5f9db9ceef493f43874aac365387a49",
+  "baseline_threshold": 0.68,
+  "baseline": {
+    "hits": 7968,
+    "wrong_location": 391,
+    "without_reference": 308,
+    "missed": 621,
+    "precision": 0.919349255797854,
+    "recall": 0.887305122494432,
+    "f1": 0.9030430101433672
+  },
+  "candidate": {
+    "epoch": 1,
+    "threshold": 0.53,
+    "hits": 7972,
+    "wrong_location": 385,
+    "without_reference": 451,
+    "missed": 623,
+    "precision": 0.905086285195277,
+    "recall": 0.8877505567928731,
+    "f1": 0.8963346076006297
+  },
+  "accepted": false,
+  "threshold": 0.68,
+  "trials": [
+    {
+      "epoch": 1,
+      "threshold": 0.53,
+      "hits": 7972,
+      "wrong_location": 385,
+      "without_reference": 451,
+      "missed": 623,
+      "precision": 0.905086285195277,
+      "recall": 0.8877505567928731,
+      "f1": 0.8963346076006297
+    },
+    {
+      "epoch": 2,
+      "threshold": 0.53,
+      "hits": 7981,
+      "wrong_location": 433,
+      "without_reference": 888,
+      "missed": 566,
+      "precision": 0.8579875295635347,
+      "recall": 0.8887527839643653,
+      "f1": 0.8730992232797287
+    },
+    {
+      "epoch": 3,
+      "threshold": 0.5,
+      "hits": 7976,
+      "wrong_location": 392,
+      "without_reference": 745,
+      "missed": 612,
+      "precision": 0.8752331833644245,
+      "recall": 0.8881959910913141,
+      "f1": 0.8816669430166363
+    },
+    {
+      "epoch": 4,
+      "threshold": 0.43,
+      "hits": 7983,
+      "wrong_location": 343,
+      "without_reference": 1040,
+      "missed": 654,
+      "precision": 0.8523382447149264,
+      "recall": 0.8889755011135857,
+      "f1": 0.8702714488171809
+    }
+  ]
+}

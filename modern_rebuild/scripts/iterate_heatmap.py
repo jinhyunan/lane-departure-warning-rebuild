@@ -15,7 +15,7 @@ from ldw_modern.lane_heatmap import LaneHeatmap
 
 RUNS = Path("data/experiments/heatmap_five")
 BASE = Path("data/models/lane_heatmap.pt")
-RECIPES = ["low-rate", "unsupported-peaks", "photometric", "slope-consistency"]
+RECIPES = ["low-rate", "unsupported-peaks", "photometric", "slope-consistency", "narrow-location"]
 
 
 def sha(path):
@@ -49,6 +49,14 @@ def fit_epoch(model, opt, x, y, recipe, epoch):
             pairs = (sides[:, :, 1:] >= 0) & (sides[:, :, :-1] >= 0)
             difference = (expected.diff(dim=-1) - sides.diff(dim=-1)).abs()
             loss = loss + (difference * pairs).sum() / pairs.sum().clamp_min(1)
+        if recipe == "narrow-location":
+            # A sharper localization target (0.65 bins versus the original 1 bin).
+            grid = torch.arange(logits.shape[-1] - 1, device=gold.device)
+            valid = gold >= 0
+            offsets = grid - gold.unsqueeze(-1) * len(grid)
+            soft = (-offsets.square() / (2 * 0.65**2)).softmax(-1)
+            labels = torch.cat((soft * valid.unsqueeze(-1), (~valid).float().unsqueeze(-1)), dim=-1)
+            loss = -(labels * logits.log_softmax(-1)).sum(-1).mean()
         opt.zero_grad()
         loss.backward()
         opt.step()
