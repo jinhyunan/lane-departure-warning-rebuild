@@ -261,3 +261,22 @@ A trained on 5,495 images. C learned its temporal correction on 2,522 four-frame
 The numerator counts a reported coordinate (presence score at least 0.5) within 3% of image width of the label. All valid labeled coordinates enter the denominator. Native occlusion is annotated per lane, so the corresponding row includes visible points on partially occluded lanes. The motion subset covers changes in image coordinates. Fork-specific recovery delay still needs labeled fork events. Splits and checkpoints were fixed before reporting test comparisons. B's strongest positive validation weight was 0.25, although 0 scored higher. C exceeded A on 13 of 20 original clips. Repeating the current frame for C narrows the original-image difference to 0.13 percentage points attributable to changing the history input. No departure-event metric was measured.
 
 [Full metrics, coordinate errors, coverage and per-video results](../docs/portfolio/front_camera_metrics.json)
+
+### Learning a spatial distribution for each lane position
+
+The heatmap CNN jointly processes grayscale bands at 13 heights, a yellow-color cue, and normalized image coordinates. It learns 96 lateral bins plus a missing-reference class for each side and height. Training uses soft position targets, horizontal shifts and flips. The checkpoint was selected by coordinate F1 on 582 validation windows after 16 epochs on the existing 5,495 training images. F1 includes predictions at locations with missing reference labels in its precision denominator. A 0.5 presence threshold is fixed across experiments.
+
+On the previously evaluated VIL-100 test windows, current-frame recall within 3% of image width rose from 28.69% for the earlier ConvGRU to 76.39%. Precision was 51.66%. Rapidly moving anchors reached 36.51% recall. Artificially covered anchors reached 52.07%. The mask has the same normalized rectangle as the prior comparison with minor edge rounding at the new input width. These are project-specific coordinate metrics. Missing references are not sufficient to establish that a lane is absent.
+
+We also tested transferring the previous frame's predictions with forward/backward checked Lucas–Kanade optical flow. A validation-only weight sweep selected 0.25. Alignment gave 76.33% recall on original frames and 52.15% inside the artificial obstruction. Direct blending without flow gave 55.87% inside the obstruction but only 33.53% for rapid motion on clean frames. The single-frame heatmap is the simpler default. A separate score of the fixed heatmap on the 2,718 non-pilot TuSimple test clips gave 95.84% recall and 93.49% precision. The TuSimple ego-lane labels use the same camera-center selection heuristic as training. Performance on departure events and on new cameras remains open.
+
+Run from this directory using the front-camera environment and multisource manifests:
+
+~~~bash
+python scripts/train_lane_heatmap.py
+python scripts/evaluate_lane_flow.py
+python scripts/score_heatmap_tusimple.py
+python scripts/render_lane_heatmap.py ../legacy_rebuild/data/samples/udacity_solidWhiteRight.mp4 outputs/front_camera/heatmap/udacity.mp4
+~~~
+
+The renderer uses the included weights. For a fresh run pass `--weights outputs/front_camera/heatmap/deployment.pt`. It draws both current-frame and flow-aligned estimates. [Measurements and validation history](../docs/portfolio/lane_heatmap_metrics.json)
