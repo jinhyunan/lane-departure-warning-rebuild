@@ -15,7 +15,7 @@ from ldw_modern.lane_heatmap import LaneHeatmap
 
 RUNS = Path("data/experiments/heatmap_five")
 BASE = Path("data/models/lane_heatmap.pt")
-RECIPES = ["low-rate", "unsupported-peaks", "photometric"]
+RECIPES = ["low-rate", "unsupported-peaks", "photometric", "slope-consistency"]
 
 
 def sha(path):
@@ -40,6 +40,15 @@ def fit_epoch(model, opt, x, y, recipe, epoch):
             missing = gold < 0
             present = 1 - logits.softmax(-1)[..., -1]
             loss = loss + 0.15 * (present.square() * missing).sum() / missing.sum().clamp_min(1)
+        if recipe == "slope-consistency":
+            # Match the change in lane x between adjacent supervised heights.
+            bins = logits.shape[-1] - 1
+            grid = torch.arange(bins, device=gold.device) / bins
+            expected = (logits[..., :-1].softmax(-1) * grid).sum(-1).reshape(len(gold), 2, -1)
+            sides = gold.reshape_as(expected)
+            pairs = (sides[:, :, 1:] >= 0) & (sides[:, :, :-1] >= 0)
+            difference = (expected.diff(dim=-1) - sides.diff(dim=-1)).abs()
+            loss = loss + (difference * pairs).sum() / pairs.sum().clamp_min(1)
         opt.zero_grad()
         loss.backward()
         opt.step()

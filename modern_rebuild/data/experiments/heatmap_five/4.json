@@ -1,0 +1,77 @@
+{
+  "round": 4,
+  "recipe": "slope-consistency",
+  "parent": "data/experiments/heatmap_five/3.pt",
+  "parent_sha256": "56917d54ada98cc392c834fc52d85bbface1f8800964a5a1700333d98850591f",
+  "train_manifest": "da4ec531712b99e285fb844e22c9604e206f512f4aff151b37cd9e7493c22f4f",
+  "validation_manifest": "78d367972b6818d1b737919f32d4f7afc5f9db9ceef493f43874aac365387a49",
+  "baseline_threshold": 0.68,
+  "baseline": {
+    "hits": 7968,
+    "wrong_location": 391,
+    "without_reference": 308,
+    "missed": 621,
+    "precision": 0.919349255797854,
+    "recall": 0.887305122494432,
+    "f1": 0.9030430101433672
+  },
+  "candidate": {
+    "epoch": 1,
+    "threshold": 0.53,
+    "hits": 7969,
+    "wrong_location": 383,
+    "without_reference": 473,
+    "missed": 628,
+    "precision": 0.9030028328611898,
+    "recall": 0.8874164810690424,
+    "f1": 0.8951418140971638
+  },
+  "accepted": false,
+  "threshold": 0.68,
+  "trials": [
+    {
+      "epoch": 1,
+      "threshold": 0.53,
+      "hits": 7969,
+      "wrong_location": 383,
+      "without_reference": 473,
+      "missed": 628,
+      "precision": 0.9030028328611898,
+      "recall": 0.8874164810690424,
+      "f1": 0.8951418140971638
+    },
+    {
+      "epoch": 2,
+      "threshold": 0.53,
+      "hits": 7976,
+      "wrong_location": 510,
+      "without_reference": 957,
+      "missed": 494,
+      "precision": 0.8446468283384517,
+      "recall": 0.8881959910913141,
+      "f1": 0.8658741790153612
+    },
+    {
+      "epoch": 3,
+      "threshold": 0.56,
+      "hits": 7973,
+      "wrong_location": 478,
+      "without_reference": 699,
+      "missed": 529,
+      "precision": 0.8713661202185793,
+      "recall": 0.8878619153674833,
+      "f1": 0.8795366795366796
+    },
+    {
+      "epoch": 4,
+      "threshold": 0.39,
+      "hits": 7983,
+      "wrong_location": 407,
+      "without_reference": 1032,
+      "missed": 590,
+      "precision": 0.8472723413288049,
+      "recall": 0.8889755011135857,
+      "f1": 0.8676230844473427
+    }
+  ]
+}
