@@ -16,8 +16,8 @@ from ldw_modern.control_state import (
     update_lane_state,
     update_warning_state,
 )
-from ldw_modern.improved_detector import ImprovedSegmentDetector
-from ldw_modern.ml_lane_regressor import LearnedLaneRegressor, load_regressor
+from ldw_modern.improved_detector import ImprovedSegmentDetector, MlLanePredictor
+from ldw_modern.ml_lane_regressor import load_regressor
 from ldw_modern.profile_schema import load_profile
 from ldw_modern.segment_detector import DetectionResult, SegmentFirstDetector
 from ldw_modern.visualization import annotate_modern_frame
@@ -161,8 +161,14 @@ def _legacy_pipeline() -> tuple[object, Callable[[np.ndarray, object, object], n
     return LdwPipeline(), annotate_frame
 
 
-def _load_ml_model(path: Path | None) -> LearnedLaneRegressor | None:
+def _load_ml_model(path: Path | None) -> MlLanePredictor | None:
     model_path = path or Path(__file__).resolve().parents[2] / "data" / "models" / "ml_lane_regressor.json"
+    if path is not None and not path.is_file():
+        raise FileNotFoundError(path)
+    if model_path.suffix == ".pt":
+        from ldw_modern.row_cnn import load_row_cnn
+
+        return load_row_cnn(model_path)
     if not model_path.exists():
         return None
     return load_regressor(model_path)

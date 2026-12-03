@@ -177,6 +177,10 @@ benchmark. Its output is converted into the same bottom/mid/top `DetectionResult
 guarded by a segment-agreement gate in the improved modern column. Future UFLD/ONNX outputs can
 reuse the same adapter and evaluation pipeline.
 
+## Row CNN experiment
+
+A compact PyTorch CNN now learns the position of lane markings from horizontal image strips. On ten held-out synthetic clips it localized all 154 visible lane sides within the strict profile tolerance. On the labeled Udacity clip it passed 1 of 18 sides. The CNN is available through the comparison CLI as an optional checkpoint. [Results and reproduction](docs/portfolio/row_cnn.md)
+
 ## Docs
 
 - Legacy rebuild plan: `docs/legacy/2026-07-02_python_rebuild_plan.md`

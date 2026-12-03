@@ -30,7 +30,9 @@ class ImprovedSegmentDetector:
 
     @property
     def detector_name(self) -> str:
-        return "ml_regressor_hybrid" if self.ml_model is not None else "segment_control"
+        if self.ml_model is None:
+            return "segment_control"
+        return getattr(self.ml_model, "detector_name", "ml_regressor_hybrid")
 
     def process_frame(
         self,

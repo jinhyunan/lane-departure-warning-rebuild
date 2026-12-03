@@ -22,7 +22,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", required=True, help="Output MP4 path.")
     parser.add_argument("--metrics", help="Optional metrics CSV path.")
     parser.add_argument("--max-frames", type=int, help="Optional maximum number of frames.")
-    parser.add_argument("--ml-model", help="Optional ML lane regressor JSON path.")
+    parser.add_argument("--ml-model", help="Affine JSON or row CNN .pt checkpoint.")
     args = parser.parse_args(argv)
 
     run_comparison_video(

@@ -1,0 +1,166 @@
+{
+  "seed": 17,
+  "training_clips": [
+    "syn_clear_01",
+    "syn_curve_01",
+    "syn_glare_01",
+    "syn_legacy_udacity_like_01",
+    "syn_night_01",
+    "syn_road_edge_01",
+    "syn_shadow_01",
+    "syn_straight_01",
+    "syn_urban_01",
+    "syn_weak_01"
+  ],
+  "synthetic_holdout": {
+    "syn_clear_02": {
+      "labeled_frames": 8,
+      "outcomes_per_side": {
+        "affine": {
+          "strict_pass": 13,
+          "fail": 3
+        },
+        "cnn": {
+          "strict_pass": 16
+        }
+      }
+    },
+    "syn_curve_02": {
+      "labeled_frames": 8,
+      "outcomes_per_side": {
+        "affine": {
+          "fail": 8,
+          "strict_pass": 8
+        },
+        "cnn": {
+          "strict_pass": 16
+        }
+      }
+    },
+    "syn_glare_02": {
+      "labeled_frames": 8,
+      "outcomes_per_side": {
+        "affine": {
+          "strict_pass": 13,
+          "fail": 3
+        },
+        "cnn": {
+          "strict_pass": 16
+        }
+      }
+    },
+    "syn_legacy_tusimple_like_01": {
+      "labeled_frames": 8,
+      "outcomes_per_side": {
+        "affine": {
+          "strict_pass": 16
+        },
+        "cnn": {
+          "strict_pass": 16
+        }
+      }
+    },
+    "syn_night_02": {
+      "labeled_frames": 8,
+      "outcomes_per_side": {
+        "affine": {
+          "fail": 8,
+          "strict_pass": 8
+        },
+        "cnn": {
+          "strict_pass": 16
+        }
+      }
+    },
+    "syn_road_edge_02": {
+      "labeled_frames": 8,
+      "outcomes_per_side": {
+        "affine": {
+          "strict_pass": 13,
+          "fail": 3
+        },
+        "cnn": {
+          "strict_pass": 16
+        }
+      }
+    },
+    "syn_shadow_02": {
+      "labeled_frames": 8,
+      "outcomes_per_side": {
+        "affine": {
+          "strict_pass": 16
+        },
+        "cnn": {
+          "strict_pass": 16
+        }
+      }
+    },
+    "syn_straight_02": {
+      "labeled_frames": 8,
+      "outcomes_per_side": {
+        "affine": {
+          "miss": 8,
+          "strict_pass": 8
+        },
+        "cnn": {
+          "strict_pass": 16
+        }
+      }
+    },
+    "syn_urban_02": {
+      "labeled_frames": 8,
+      "outcomes_per_side": {
+        "affine": {
+          "fail": 6,
+          "strict_pass": 10
+        },
+        "cnn": {
+          "strict_pass": 16
+        }
+      }
+    },
+    "syn_weak_02": {
+      "labeled_frames": 8,
+      "outcomes_per_side": {
+        "affine": {
+          "strict_pass": 10,
+          "correct_absence": 6
+        },
+        "cnn": {
+          "strict_pass": 10,
+          "correct_absence": 6
+        }
+      }
+    }
+  },
+  "real_road": {
+    "udacity_solidWhiteRight": {
+      "labeled_frames": 9,
+      "outcomes_per_side": {
+        "affine": {
+          "fail": 3,
+          "miss": 15
+        },
+        "cnn": {
+          "fail": 13,
+          "miss": 4,
+          "strict_pass": 1
+        }
+      }
+    },
+    "udacity_solidYellowLeft": {
+      "labeled_frames": 0,
+      "outcomes_per_side": {
+        "affine": {},
+        "cnn": {}
+      }
+    },
+    "udacity_challenge": {
+      "labeled_frames": 0,
+      "outcomes_per_side": {
+        "affine": {},
+        "cnn": {}
+      }
+    }
+  }
+}
