@@ -1,0 +1,99 @@
+"""Fine-tune a challenger and compare it to the incumbent using validation only."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+import cv2
+import torch
+from audit_heatmap_validation import counts
+from train_front_camera import DEVICE, ROOT, windows
+from train_lane_heatmap import augment, dataset, loss_for, predict
+
+from ldw_modern.lane_heatmap import LaneHeatmap
+
+RUNS = Path("data/experiments/heatmap_five")
+BASE = Path("data/models/lane_heatmap.pt")
+RECIPES = ["low-rate"]
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def fit_epoch(model, opt, x, y, recipe, epoch):
+    model.train()
+    for ids in torch.randperm(len(y)).split(48):
+        batch, gold = augment(x[ids], y[ids])
+        batch, gold = batch.to(DEVICE), gold.to(DEVICE)
+        loss = loss_for(model(batch), gold)
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("round", type=int, choices=range(1, len(RECIPES) + 1))
+    r = parser.parse_args().round
+    torch.manual_seed(41)
+    cv2.setNumThreads(1)
+    torch.set_num_threads(3)
+    parent = BASE
+    threshold = 0.5
+    for i in range(1, r):
+        prior = json.loads((RUNS / f"{i}.json").read_text())
+        if prior["accepted"]:
+            parent, threshold = RUNS / f"{i}.pt", prior["threshold"]
+    checkpoint = torch.load(parent, map_location="cpu", weights_only=True)
+    model = LaneHeatmap().to(DEVICE)
+    model.load_state_dict(checkpoint["model"])
+    _, x, y, _ = dataset("train")
+    rows, val, target, _ = dataset("val")
+    ids = windows(rows)[:, -1]
+    val, target = val[ids], target[ids]
+    original = counts(predict(model, val), target, threshold)
+    opt = torch.optim.AdamW(model.parameters(), lr=0.00015)
+    best = None
+    trials = []
+    for epoch in range(1, 5):
+        fit_epoch(model, opt, x, y, RECIPES[r - 1], epoch)
+        prediction = predict(model, val)
+        choices = []
+        for n in range(5, 96):
+            t = n / 100
+            score = counts(prediction, target, t)
+            if score["hits"] >= original["hits"]:
+                choices.append((score["precision"], score["recall"], t, score))
+        if not choices:
+            trials.append({"epoch": epoch, "feasible": False})
+            continue
+        precision, recall, t, score = max(choices, key=lambda item: item[:2])
+        trials.append({"epoch": epoch, "threshold": t, **score})
+        if best is None or (precision, recall) > (best["precision"], best["recall"]):
+            best = trials[-1]
+            state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+    accepted = best is not None and best["precision"] > original["precision"]
+    if accepted:
+        torch.save({"model": state, "threshold": best["threshold"]}, RUNS / f"{r}.pt")
+    record = {
+        "round": r,
+        "recipe": RECIPES[r - 1],
+        "parent": str(parent),
+        "parent_sha256": sha(parent),
+        "train_manifest": sha(ROOT / "resnet18_multisource/train.jsonl"),
+        "validation_manifest": sha(ROOT / "resnet18_multisource/val.jsonl"),
+        "baseline_threshold": threshold,
+        "baseline": original,
+        "candidate": best,
+        "accepted": accepted,
+        "threshold": best["threshold"] if accepted else threshold,
+        "trials": trials,
+    }
+    (RUNS / f"{r}.json").write_text(json.dumps(record, indent=2) + "\n")
+    print(r, accepted, best, flush=True)
+
+
+if __name__ == "__main__":
+    main()
