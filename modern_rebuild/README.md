@@ -194,3 +194,19 @@ Design reference:
 - `../docs/superpowers/specs/2026-07-03-modern-classical-cv-design.md`
 - `../docs/superpowers/specs/2026-07-03-performance-control-evaluation-design.md`
 - `../docs/superpowers/specs/2026-07-03-stratified-benchmark-dataset-design.md`
+
+### ResNet-18 pilot split
+
+From this directory, run `python scripts/prepare_tusimple_pilot.py` and then
+`python scripts/split_tusimple_resnet18.py`. Read the resulting
+`data/samples/tusimple/resnet18/{train,val,test}.jsonl` one record at a time.
+Resolve each `raw_file` against `data/samples/tusimple/`. The paired `lanes`
+and `h_samples` are the original pixel annotations.
+
+The local pilot has 204 training clips, 52 validation clips and 64 official-test
+clips. Training clips were grouped by source folder and selected for validation
+by a stable hash of the clip path. The script verifies official annotations,
+clip separation and decoded pixel overlap. Drive-session independence is unknown.
+The 64 test clips were previously scored in the RowCNN pilot and can be used
+for a paired comparison. The exact membership and manifest hashes are in
+[data/splits/tusimple_resnet18.json](data/splits/tusimple_resnet18.json).
