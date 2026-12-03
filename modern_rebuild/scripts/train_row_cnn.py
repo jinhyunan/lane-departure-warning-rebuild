@@ -43,8 +43,11 @@ def training_batch(clips):
 
 
 def fit(clips):
-    x, y = training_batch(clips)
-    model = RowCNN()
+    return fit_strips(*training_batch(clips))
+
+
+def fit_strips(x, y, model=None):
+    model = RowCNN() if model is None else model.train()
     optimizer = torch.optim.Adam(model.parameters(), lr=0.003)
     for _ in range(40):
         for indices in torch.randperm(len(x)).split(64):

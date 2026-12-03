@@ -35,3 +35,23 @@ python scripts/generate_comparison_video.py \
 ~~~
 
 The comparison command can also run directly with the included checkpoint. Its fourth panel shows the hybrid decision. The CSV records whether the CNN was used and accepted on each frame.
+
+## Real-road fine-tuning on TuSimple
+
+We fine-tuned the synthetic checkpoint on 256 labeled highway frames (1,474 usable anchor strips) and compared both checkpoints on 64 different clips drawn from TuSimple's test annotations. The downloader selects one image per clip by a stable hash from the images available on the pinned mirror. This pilot samples part of the collection.
+
+| Test set | Synthetic checkpoint | TuSimple fine-tuned checkpoint |
+| --- | ---: | ---: |
+| TuSimple pilot, three anchors within 38.4 px | 40/116 (34.5%) | 55/116 (47.4%) |
+| Udacity solidWhiteRight, profile strict pass | 1/18 | 1/18 |
+
+Ego boundaries are inferred from the closest labeled lines on either side of the image center at 82% image height. Coordinates are interpolated only between adjacent valid labels. Of 128 possible test sides, 12 lacked a complete reference at the selected anchors. The denominator includes model misses. This project-specific measure covers lane geometry. The official TuSimple metric and departure-event accuracy were not evaluated.
+
+From the environment above, run the following commands. The fine-tuned checkpoint works with the same comparison CLI via `--ml-model data/models/row_cnn_tusimple.pt`.
+
+~~~bash
+python scripts/prepare_tusimple_pilot.py
+python scripts/train_tusimple_pilot.py --report outputs/tusimple_pilot.json
+~~~
+
+[Annotation format](https://github.com/TuSimple/tusimple-benchmark/blob/master/doc/lane_detection/readme.md) · [Official download notice](https://github.com/TuSimple/tusimple-benchmark/issues/3) · [Pinned data mirror](https://huggingface.co/datasets/dotblue/TuSimple/tree/3ab1eb751e3036a83b1e40c33a1da7e77b240c84) · [Counts](tusimple_pilot.json)

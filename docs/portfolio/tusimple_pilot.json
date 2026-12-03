@@ -1,0 +1,37 @@
+{
+  "source_revision": "3ab1eb751e3036a83b1e40c33a1da7e77b240c84",
+  "train_frames": 256,
+  "train_strips": 1474,
+  "test_frames": 64,
+  "tusimple_test": {
+    "synthetic": {
+      "unscored_incomplete_reference": 12,
+      "pass": 40,
+      "miss": 40,
+      "fail": 36
+    },
+    "tusimple": {
+      "unscored_incomplete_reference": 12,
+      "pass": 55,
+      "miss": 33,
+      "fail": 28
+    }
+  },
+  "udacity": {
+    "udacity_solidWhiteRight": {
+      "labeled_frames": 9,
+      "outcomes_per_side": {
+        "synthetic": {
+          "fail": 13,
+          "miss": 4,
+          "strict_pass": 1
+        },
+        "tusimple": {
+          "fail": 13,
+          "miss": 4,
+          "strict_pass": 1
+        }
+      }
+    }
+  }
+}
