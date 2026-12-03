@@ -20,7 +20,7 @@ from ldw_modern.front_camera import (
 )
 
 
-def panel(frame, title, prediction, truth=None):
+def panel(frame, title, prediction, truth=None, *, threshold=0.5):
     img = cv2.resize(frame, (448, 252))
     cv2.rectangle(img, (0, 0), (448, 23), (22, 22, 22), -1)
     cv2.putText(
@@ -31,7 +31,7 @@ def panel(frame, title, prediction, truth=None):
             cv2.circle(
                 img, (round(float(truth[point]) * 447), round(y * 251)), 4, (30, 200, 255), 1
             )
-        if prediction is not None and prediction[N + point] >= 0.5:
+        if prediction is not None and prediction[N + point] >= threshold:
             cv2.circle(
                 img, (round(float(prediction[point]) * 447), round(y * 251)), 2, (240, 230, 30), -1
             )

@@ -28,9 +28,14 @@ def main():
     cap = cv2.VideoCapture(str(args.video))
     if not cap.isOpened():
         raise ValueError(f"unreadable video {args.video}")
+    threshold = checkpoint.get("threshold", 0.5)
+    use_flow = "weight" in checkpoint
     args.output.parent.mkdir(exist_ok=True, parents=True)
     writer = cv2.VideoWriter(
-        str(args.output), cv2.VideoWriter_fourcc(*"mp4v"), cap.get(cv2.CAP_PROP_FPS), (896, 252)
+        str(args.output),
+        cv2.VideoWriter_fourcc(*"mp4v"),
+        cap.get(cv2.CAP_PROP_FPS),
+        (896 if use_flow else 448, 252),
     )
     previous = None
     try:
@@ -42,19 +47,15 @@ def main():
                 break
             gray = gray_image(frame)
             pred = model.decode(model(strips(frame)[None]))[0].numpy()
-            fused = (
-                pred
-                if previous is None
-                else fuse(pred, align(previous[0], gray, previous[1]), checkpoint["weight"])
-            )
-            writer.write(
-                np.hstack(
-                    (
-                        panel(frame, "D  learned lane positions", pred),
-                        panel(frame, "E  motion-aligned history", fused),
-                    )
+            panels = [panel(frame, "D  learned lane positions", pred, threshold=threshold)]
+            if use_flow:
+                fused = (
+                    pred
+                    if previous is None
+                    else fuse(pred, align(previous[0], gray, previous[1]), checkpoint["weight"])
                 )
-            )
+                panels.append(panel(frame, "E  motion-aligned history", fused, threshold=threshold))
+            writer.write(np.hstack(panels))
             previous = (gray, pred)
     finally:
         cap.release()

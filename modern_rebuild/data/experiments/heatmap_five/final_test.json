@@ -1,0 +1,413 @@
+{
+  "selected": "data/experiments/heatmap_five/3.pt",
+  "selected_sha256": "56917d54ada98cc392c834fc52d85bbface1f8800964a5a1700333d98850591f",
+  "test_manifest_sha256": "78cc6bf2bdf8ba235af9e2c9466152199eea3d56c73401530610a28bd354e74b",
+  "sets": {
+    "vil100": {
+      "frames": 1940,
+      "original": {
+        "hits": 17273,
+        "wrong_location": 2846,
+        "without_reference": 13317,
+        "missed": 2492,
+        "precision": 0.5165988754635722,
+        "recall": 0.7639202158241564,
+        "f1": 0.6163755419558585,
+        "videos": {
+          "0_Road015_Trim008_frames": {
+            "hits": 1158,
+            "wrong_location": 3,
+            "without_reference": 3,
+            "missed": 3,
+            "precision": 0.9948453608247423,
+            "recall": 0.9948453608247423,
+            "f1": 0.9948453608247423
+          },
+          "0_Road029_Trim001_frames": {
+            "hits": 1746,
+            "wrong_location": 0,
+            "without_reference": 0,
+            "missed": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "125_Road018_Trim007_frames": {
+            "hits": 764,
+            "wrong_location": 156,
+            "without_reference": 1035,
+            "missed": 61,
+            "precision": 0.3907928388746803,
+            "recall": 0.7787971457696228,
+            "f1": 0.5204359673024523
+          },
+          "1269_Road023_Trim003_frames": {
+            "hits": 588,
+            "wrong_location": 120,
+            "without_reference": 379,
+            "missed": 239,
+            "precision": 0.5409383624655014,
+            "recall": 0.6209081309398099,
+            "f1": 0.5781710914454278
+          },
+          "12_Road017_Trim005_frames": {
+            "hits": 753,
+            "wrong_location": 41,
+            "without_reference": 1085,
+            "missed": 176,
+            "precision": 0.4007450771687068,
+            "recall": 0.7762886597938145,
+            "f1": 0.5286065286065286
+          },
+          "12_Road018_Trim003_frames": {
+            "hits": 919,
+            "wrong_location": 45,
+            "without_reference": 1162,
+            "missed": 1,
+            "precision": 0.43226716839134527,
+            "recall": 0.9523316062176166,
+            "f1": 0.5946295697185376
+          },
+          "15_Road018_Trim008_frames": {
+            "hits": 921,
+            "wrong_location": 28,
+            "without_reference": 1069,
+            "missed": 21,
+            "precision": 0.45639246778989095,
+            "recall": 0.9494845360824742,
+            "f1": 0.6164658634538153
+          },
+          "1_Road001_Trim006_frames": {
+            "hits": 846,
+            "wrong_location": 69,
+            "without_reference": 1348,
+            "missed": 55,
+            "precision": 0.37384003535130356,
+            "recall": 0.8721649484536083,
+            "f1": 0.5233529229817507
+          },
+          "1_Road010_Trim002_frames": {
+            "hits": 869,
+            "wrong_location": 10,
+            "without_reference": 180,
+            "missed": 4,
+            "precision": 0.8205854579792257,
+            "recall": 0.984144960362401,
+            "f1": 0.8949536560247168
+          },
+          "25_Road015_Trim006_frames": {
+            "hits": 941,
+            "wrong_location": 203,
+            "without_reference": 1,
+            "missed": 19,
+            "precision": 0.8218340611353712,
+            "recall": 0.8091143594153053,
+            "f1": 0.8154246100519931
+          },
+          "2_Road017_Trim004_frames": {
+            "hits": 615,
+            "wrong_location": 240,
+            "without_reference": 1116,
+            "missed": 117,
+            "precision": 0.3120243531202435,
+            "recall": 0.6327160493827161,
+            "f1": 0.417940876656473
+          },
+          "2_Road036_Trim003_frames": {
+            "hits": 1499,
+            "wrong_location": 240,
+            "without_reference": 3,
+            "missed": 4,
+            "precision": 0.8605051664753157,
+            "recall": 0.8600114744693058,
+            "f1": 0.8602582496413199
+          },
+          "3_Road017_Trim009_frames": {
+            "hits": 402,
+            "wrong_location": 209,
+            "without_reference": 1166,
+            "missed": 362,
+            "precision": 0.22622397298818234,
+            "recall": 0.4131551901336074,
+            "f1": 0.2923636363636364
+          },
+          "4_Road026_Trim001_frames": {
+            "hits": 475,
+            "wrong_location": 365,
+            "without_reference": 1132,
+            "missed": 289,
+            "precision": 0.24087221095334685,
+            "recall": 0.42072630646589904,
+            "f1": 0.30635278942276684
+          },
+          "4_Road027_Trim005_frames": {
+            "hits": 377,
+            "wrong_location": 386,
+            "without_reference": 956,
+            "missed": 401,
+            "precision": 0.2193135543920884,
+            "recall": 0.3238831615120275,
+            "f1": 0.26153312521678806
+          },
+          "5_Road001_Trim008_frames": {
+            "hits": 710,
+            "wrong_location": 38,
+            "without_reference": 1160,
+            "missed": 222,
+            "precision": 0.3721174004192872,
+            "recall": 0.7319587628865979,
+            "f1": 0.49339819318971506
+          },
+          "6_Road024_Trim001_frames": {
+            "hits": 744,
+            "wrong_location": 132,
+            "without_reference": 265,
+            "missed": 278,
+            "precision": 0.6520595968448729,
+            "recall": 0.6447140381282496,
+            "f1": 0.6483660130718955
+          },
+          "7_Road005_Trim001_frames": {
+            "hits": 1116,
+            "wrong_location": 122,
+            "without_reference": 55,
+            "missed": 51,
+            "precision": 0.8631090487238979,
+            "recall": 0.8657874321179209,
+            "f1": 0.8644461657629744
+          },
+          "8_Road033_Trim005_frames": {
+            "hits": 1368,
+            "wrong_location": 357,
+            "without_reference": 796,
+            "missed": 0,
+            "precision": 0.5426418088060293,
+            "recall": 0.7930434782608695,
+            "f1": 0.6443711728685821
+          },
+          "9_Road028_Trim005_frames": {
+            "hits": 462,
+            "wrong_location": 82,
+            "without_reference": 406,
+            "missed": 189,
+            "precision": 0.4863157894736842,
+            "recall": 0.6302864938608458,
+            "f1": 0.5490196078431373
+          }
+        }
+      },
+      "selected": {
+        "hits": 17620,
+        "wrong_location": 2641,
+        "without_reference": 7963,
+        "missed": 2350,
+        "precision": 0.6242913832199547,
+        "recall": 0.7792667285834328,
+        "f1": 0.693223173010721,
+        "videos": {
+          "0_Road015_Trim008_frames": {
+            "hits": 1153,
+            "wrong_location": 4,
+            "without_reference": 1,
+            "missed": 7,
+            "precision": 0.9956822107081175,
+            "recall": 0.9905498281786942,
+            "f1": 0.9931093884582257
+          },
+          "0_Road029_Trim001_frames": {
+            "hits": 1746,
+            "wrong_location": 0,
+            "without_reference": 0,
+            "missed": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "125_Road018_Trim007_frames": {
+            "hits": 785,
+            "wrong_location": 142,
+            "without_reference": 616,
+            "missed": 54,
+            "precision": 0.508749189889825,
+            "recall": 0.800203873598369,
+            "f1": 0.6220285261489699
+          },
+          "1269_Road023_Trim003_frames": {
+            "hits": 590,
+            "wrong_location": 80,
+            "without_reference": 150,
+            "missed": 277,
+            "precision": 0.7195121951219512,
+            "recall": 0.6230200633579726,
+            "f1": 0.6677985285795133
+          },
+          "12_Road017_Trim005_frames": {
+            "hits": 805,
+            "wrong_location": 41,
+            "without_reference": 520,
+            "missed": 124,
+            "precision": 0.5893118594436311,
+            "recall": 0.8298969072164949,
+            "f1": 0.6892123287671232
+          },
+          "12_Road018_Trim003_frames": {
+            "hits": 920,
+            "wrong_location": 45,
+            "without_reference": 808,
+            "missed": 0,
+            "precision": 0.5188945290468133,
+            "recall": 0.9533678756476683,
+            "f1": 0.6720233747260774
+          },
+          "15_Road018_Trim008_frames": {
+            "hits": 941,
+            "wrong_location": 23,
+            "without_reference": 671,
+            "missed": 6,
+            "precision": 0.5755351681957187,
+            "recall": 0.9701030927835051,
+            "f1": 0.7224568138195777
+          },
+          "1_Road001_Trim006_frames": {
+            "hits": 879,
+            "wrong_location": 61,
+            "without_reference": 983,
+            "missed": 30,
+            "precision": 0.45709828393135726,
+            "recall": 0.9061855670103093,
+            "f1": 0.6076736951261666
+          },
+          "1_Road010_Trim002_frames": {
+            "hits": 870,
+            "wrong_location": 13,
+            "without_reference": 178,
+            "missed": 0,
+            "precision": 0.8199811498586239,
+            "recall": 0.9852774631936579,
+            "f1": 0.8950617283950617
+          },
+          "25_Road015_Trim006_frames": {
+            "hits": 935,
+            "wrong_location": 182,
+            "without_reference": 1,
+            "missed": 46,
+            "precision": 0.8363148479427549,
+            "recall": 0.8039552880481513,
+            "f1": 0.8198158702323542
+          },
+          "2_Road017_Trim004_frames": {
+            "hits": 673,
+            "wrong_location": 267,
+            "without_reference": 404,
+            "missed": 32,
+            "precision": 0.5007440476190477,
+            "recall": 0.6923868312757202,
+            "f1": 0.581174438687392
+          },
+          "2_Road036_Trim003_frames": {
+            "hits": 1494,
+            "wrong_location": 245,
+            "without_reference": 3,
+            "missed": 4,
+            "precision": 0.8576349024110218,
+            "recall": 0.8571428571428571,
+            "f1": 0.8573888091822095
+          },
+          "3_Road017_Trim009_frames": {
+            "hits": 524,
+            "wrong_location": 268,
+            "without_reference": 693,
+            "missed": 181,
+            "precision": 0.3528619528619529,
+            "recall": 0.538540596094553,
+            "f1": 0.42636289666395444
+          },
+          "4_Road026_Trim001_frames": {
+            "hits": 359,
+            "wrong_location": 288,
+            "without_reference": 532,
+            "missed": 482,
+            "precision": 0.3044953350296862,
+            "recall": 0.3179805137289637,
+            "f1": 0.31109185441941073
+          },
+          "4_Road027_Trim005_frames": {
+            "hits": 319,
+            "wrong_location": 319,
+            "without_reference": 378,
+            "missed": 526,
+            "precision": 0.3139763779527559,
+            "recall": 0.27405498281786944,
+            "f1": 0.2926605504587156
+          },
+          "5_Road001_Trim008_frames": {
+            "hits": 868,
+            "wrong_location": 68,
+            "without_reference": 850,
+            "missed": 34,
+            "precision": 0.48600223964165734,
+            "recall": 0.8948453608247423,
+            "f1": 0.6298984034833092
+          },
+          "6_Road024_Trim001_frames": {
+            "hits": 792,
+            "wrong_location": 102,
+            "without_reference": 17,
+            "missed": 260,
+            "precision": 0.8693743139407245,
+            "recall": 0.6863084922010398,
+            "f1": 0.7670702179176755
+          },
+          "7_Road005_Trim001_frames": {
+            "hits": 998,
+            "wrong_location": 128,
+            "without_reference": 18,
+            "missed": 163,
+            "precision": 0.8723776223776224,
+            "recall": 0.7742435996896819,
+            "f1": 0.8203863542951089
+          },
+          "8_Road033_Trim005_frames": {
+            "hits": 1456,
+            "wrong_location": 248,
+            "without_reference": 752,
+            "missed": 21,
+            "precision": 0.5928338762214984,
+            "recall": 0.8440579710144928,
+            "f1": 0.6964840947141832
+          },
+          "9_Road028_Trim005_frames": {
+            "hits": 513,
+            "wrong_location": 117,
+            "without_reference": 388,
+            "missed": 103,
+            "precision": 0.5039292730844793,
+            "recall": 0.6998635743519782,
+            "f1": 0.5859508852084523
+          }
+        }
+      }
+    },
+    "tusimple": {
+      "frames": 2718,
+      "original": {
+        "hits": 65301,
+        "wrong_location": 2322,
+        "without_reference": 2222,
+        "missed": 510,
+        "precision": 0.9349416565251628,
+        "recall": 0.9584342389150632,
+        "f1": 0.9465422023800896
+      },
+      "selected": {
+        "hits": 65279,
+        "wrong_location": 2037,
+        "without_reference": 1776,
+        "missed": 817,
+        "precision": 0.9448127134834713,
+        "recall": 0.9581113410535277,
+        "f1": 0.9514155583895063
+      }
+    }
+  }
+}
