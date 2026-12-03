@@ -34,9 +34,9 @@ against explicit input assumptions rather than only judged by visual overlays.
 
 ## Warning-event replay and films
 
-A five-round replay study reduced unmatched marking-proximity alerts from **9 to 3** on 60 scorable seconds of held-out driving. Both policies matched 4 of 6 reference events. Median onset delay increased from 0.05 to 0.25 seconds. These references measure camera-image proximity to lane markings. Real departure and driver-intent labels remain open.
+The expanded audit covers all **1,000 Argoverse 2 Sensor logs from six cities**, including **1:12:58 of scorable negative driving**. New alarm onsets were **683 → 275**. The policies matched **89 → 61 of 141** mapped proximity intervals. The original image-based study was also extended to 66 VIL100 clips. Both comparisons reuse frozen weights and warning rules.
 
-[Interactive project page and English/Korean films](https://jinhyun-an.dev/ldw/#warning-replay) · [Harness, sample definition and per-clip evidence](modern_rebuild/data/experiments/warning_replay/README.md) · [English film](docs/portfolio/warning-replay/warning-en.mp4) · [한국어 영상](docs/portfolio/warning-replay/warning-ko.mp4)
+[Portfolio and bilingual videos](https://jinhyun-an.dev/ldw/#warning-replay) · [External results, denominators and reproduction](modern_rebuild/data/experiments/warning_external/README.md) · [Original pilot](modern_rebuild/data/experiments/warning_replay/README.md)
 
 ## Imported Source
 
