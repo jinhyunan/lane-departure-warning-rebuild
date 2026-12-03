@@ -1,0 +1,107 @@
+1
+00:00:00,100 --> 00:00:04,436
+Finding the lane and warning the driver at the right moment are two different problems.
+
+2
+00:00:04,436 --> 00:00:07,177
+Let's follow a warning from a road image to a decision.
+
+3
+00:00:07,567 --> 00:00:09,935
+The original algorithm picked lines from edges.
+
+4
+00:00:09,935 --> 00:00:13,109
+The heatmap now predicts marking positions at thirteen heights.
+
+5
+00:00:13,109 --> 00:00:15,981
+Both warning policies use exactly the same model weights.
+
+6
+00:00:16,367 --> 00:00:18,934
+These clips have lane markings labeled by people.
+
+7
+00:00:18,934 --> 00:00:20,716
+They have no departure timestamps.
+
+8
+00:00:20,716 --> 00:00:26,951
+Our proxy event starts when a marking comes within twelve percent of the image width from the center at the chosen row.
+
+9
+00:00:27,333 --> 00:00:29,595
+Each reference interval can match one alarm.
+
+10
+00:00:29,595 --> 00:00:32,473
+An extra alarm during that interval counts as unmatched.
+
+11
+00:00:32,473 --> 00:00:36,379
+Frames with insufficient reference geometry stay outside the scoring window.
+
+12
+00:00:36,767 --> 00:00:39,681
+We compared five policy families on validation drives.
+
+13
+00:00:39,681 --> 00:00:45,133
+The selected rule waits for three consecutive near samples, then uses a slightly wider exit boundary.
+
+14
+00:00:45,133 --> 00:00:48,156
+Every decision uses only observations already available.
+
+15
+00:00:48,567 --> 00:00:50,726
+Watch the two policies on the same drive.
+
+16
+00:00:50,726 --> 00:00:52,623
+Both see the same marking estimates.
+
+17
+00:00:52,623 --> 00:00:54,730
+This road clip illustrates the behavior.
+
+18
+00:00:54,730 --> 00:00:57,417
+The scores come from a separate set of test drives.
+
+19
+00:00:57,800 --> 00:01:00,126
+This timeline comes from a held-out road.
+
+20
+00:01:00,126 --> 00:01:03,134
+The original policy issued six unmatched alerts here.
+
+21
+00:01:03,134 --> 00:01:08,411
+The new rule removed all six, but both policies missed the two reference events on this clip.
+
+22
+00:01:08,800 --> 00:01:12,515
+Across the scored test footage, unmatched alarms fell from nine to three.
+
+23
+00:01:12,515 --> 00:01:15,162
+Both policies detected four of six reference events.
+
+24
+00:01:15,162 --> 00:01:18,877
+Median onset delay rose from fifty to two hundred and fifty milliseconds.
+
+25
+00:01:19,267 --> 00:01:23,513
+Only sixty of two hundred test seconds had enough reference geometry to score.
+
+26
+00:01:23,513 --> 00:01:27,160
+We reduced repeated proximity alerts at a measurable cost in delay.
+
+27
+00:01:27,160 --> 00:01:32,332
+Real departure performance now needs longer drives labeled for crossing time and driver intent.

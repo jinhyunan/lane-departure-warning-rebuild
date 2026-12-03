@@ -1,0 +1,1455 @@
+{
+  "validation_baseline": {
+    "clips": 6,
+    "total_frames": 600,
+    "scored_frames": 400,
+    "unlabeled_frames": 200,
+    "unknown_scored_frames": 0,
+    "events": 1,
+    "hits": 1,
+    "missed": 0,
+    "false_episodes": 6,
+    "false_alarm_seconds": 0.5,
+    "scored_seconds": 40.0,
+    "median_onset_seconds": 0.0,
+    "false_per_scored_hour": 540.0
+  },
+  "rounds": [
+    {
+      "family": "confidence",
+      "accepted": false,
+      "parent": {
+        "confidence": 0.5,
+        "enter": 0.12,
+        "confirm": 1,
+        "release_margin": 0.0
+      },
+      "incumbent": {
+        "confidence": 0.5,
+        "enter": 0.12,
+        "confirm": 1,
+        "release_margin": 0.0
+      },
+      "validation": {
+        "clips": 6,
+        "total_frames": 600,
+        "scored_frames": 400,
+        "unlabeled_frames": 200,
+        "unknown_scored_frames": 0,
+        "events": 1,
+        "hits": 1,
+        "missed": 0,
+        "false_episodes": 6,
+        "false_alarm_seconds": 0.5,
+        "scored_seconds": 40.0,
+        "median_onset_seconds": 0.0,
+        "false_per_scored_hour": 540.0
+      },
+      "candidates": [
+        {
+          "policy": {
+            "confidence": 0.6,
+            "enter": 0.12,
+            "confirm": 1,
+            "release_margin": 0.0
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 1,
+            "missed": 0,
+            "false_episodes": 6,
+            "false_alarm_seconds": 0.5,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": 0.0,
+            "false_per_scored_hour": 540.0
+          }
+        },
+        {
+          "policy": {
+            "confidence": 0.68,
+            "enter": 0.12,
+            "confirm": 1,
+            "release_margin": 0.0
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 1,
+            "missed": 0,
+            "false_episodes": 6,
+            "false_alarm_seconds": 0.5,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": 0.0,
+            "false_per_scored_hour": 540.0
+          }
+        },
+        {
+          "policy": {
+            "confidence": 0.75,
+            "enter": 0.12,
+            "confirm": 1,
+            "release_margin": 0.0
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 1,
+            "missed": 0,
+            "false_episodes": 6,
+            "false_alarm_seconds": 0.5,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": 0.0,
+            "false_per_scored_hour": 540.0
+          }
+        }
+      ]
+    },
+    {
+      "family": "persistence",
+      "accepted": true,
+      "parent": {
+        "confidence": 0.5,
+        "enter": 0.12,
+        "confirm": 1,
+        "release_margin": 0.0
+      },
+      "incumbent": {
+        "confidence": 0.5,
+        "enter": 0.12,
+        "confirm": 3,
+        "release_margin": 0.0
+      },
+      "validation": {
+        "clips": 6,
+        "total_frames": 600,
+        "scored_frames": 400,
+        "unlabeled_frames": 200,
+        "unknown_scored_frames": 0,
+        "events": 1,
+        "hits": 1,
+        "missed": 0,
+        "false_episodes": 1,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 40.0,
+        "median_onset_seconds": 0.2,
+        "false_per_scored_hour": 90.0
+      },
+      "candidates": [
+        {
+          "policy": {
+            "confidence": 0.5,
+            "enter": 0.12,
+            "confirm": 2,
+            "release_margin": 0.0
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 1,
+            "missed": 0,
+            "false_episodes": 2,
+            "false_alarm_seconds": 0.1,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": 0.1,
+            "false_per_scored_hour": 180.0
+          }
+        },
+        {
+          "policy": {
+            "confidence": 0.5,
+            "enter": 0.12,
+            "confirm": 3,
+            "release_margin": 0.0
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 1,
+            "missed": 0,
+            "false_episodes": 1,
+            "false_alarm_seconds": 0.0,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": 0.2,
+            "false_per_scored_hour": 90.0
+          }
+        },
+        {
+          "policy": {
+            "confidence": 0.5,
+            "enter": 0.12,
+            "confirm": 4,
+            "release_margin": 0.0
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 1,
+            "missed": 0,
+            "false_episodes": 1,
+            "false_alarm_seconds": 0.0,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": 0.3,
+            "false_per_scored_hour": 90.0
+          }
+        }
+      ]
+    },
+    {
+      "family": "entry distance",
+      "accepted": false,
+      "parent": {
+        "confidence": 0.5,
+        "enter": 0.12,
+        "confirm": 3,
+        "release_margin": 0.0
+      },
+      "incumbent": {
+        "confidence": 0.5,
+        "enter": 0.12,
+        "confirm": 3,
+        "release_margin": 0.0
+      },
+      "validation": {
+        "clips": 6,
+        "total_frames": 600,
+        "scored_frames": 400,
+        "unlabeled_frames": 200,
+        "unknown_scored_frames": 0,
+        "events": 1,
+        "hits": 1,
+        "missed": 0,
+        "false_episodes": 1,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 40.0,
+        "median_onset_seconds": 0.2,
+        "false_per_scored_hour": 90.0
+      },
+      "candidates": [
+        {
+          "policy": {
+            "confidence": 0.5,
+            "enter": 0.1,
+            "confirm": 3,
+            "release_margin": 0.0
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 1,
+            "missed": 0,
+            "false_episodes": 1,
+            "false_alarm_seconds": 0.0,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": 3.5,
+            "false_per_scored_hour": 90.0
+          }
+        },
+        {
+          "policy": {
+            "confidence": 0.5,
+            "enter": 0.11,
+            "confirm": 3,
+            "release_margin": 0.0
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 1,
+            "missed": 0,
+            "false_episodes": 3,
+            "false_alarm_seconds": 0.0,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": 0.6,
+            "false_per_scored_hour": 270.0
+          }
+        },
+        {
+          "policy": {
+            "confidence": 0.5,
+            "enter": 0.13,
+            "confirm": 3,
+            "release_margin": 0.0
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 1,
+            "missed": 0,
+            "false_episodes": 10,
+            "false_alarm_seconds": 1.7,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": -0.2,
+            "false_per_scored_hour": 900.0
+          }
+        },
+        {
+          "policy": {
+            "confidence": 0.5,
+            "enter": 0.14,
+            "confirm": 3,
+            "release_margin": 0.0
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 0,
+            "missed": 1,
+            "false_episodes": 20,
+            "false_alarm_seconds": 7.0,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": null,
+            "false_per_scored_hour": 1800.0
+          }
+        }
+      ]
+    },
+    {
+      "family": "release hysteresis",
+      "accepted": true,
+      "parent": {
+        "confidence": 0.5,
+        "enter": 0.12,
+        "confirm": 3,
+        "release_margin": 0.0
+      },
+      "incumbent": {
+        "confidence": 0.5,
+        "enter": 0.12,
+        "confirm": 3,
+        "release_margin": 0.005
+      },
+      "validation": {
+        "clips": 6,
+        "total_frames": 600,
+        "scored_frames": 400,
+        "unlabeled_frames": 200,
+        "unknown_scored_frames": 0,
+        "events": 1,
+        "hits": 1,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 40.0,
+        "median_onset_seconds": 0.2,
+        "false_per_scored_hour": 0.0
+      },
+      "candidates": [
+        {
+          "policy": {
+            "confidence": 0.5,
+            "enter": 0.12,
+            "confirm": 3,
+            "release_margin": 0.005
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 1,
+            "missed": 0,
+            "false_episodes": 0,
+            "false_alarm_seconds": 0.0,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": 0.2,
+            "false_per_scored_hour": 0.0
+          }
+        },
+        {
+          "policy": {
+            "confidence": 0.5,
+            "enter": 0.12,
+            "confirm": 3,
+            "release_margin": 0.01
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 1,
+            "missed": 0,
+            "false_episodes": 0,
+            "false_alarm_seconds": 0.0,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": 0.2,
+            "false_per_scored_hour": 0.0
+          }
+        },
+        {
+          "policy": {
+            "confidence": 0.5,
+            "enter": 0.12,
+            "confirm": 3,
+            "release_margin": 0.02
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 1,
+            "missed": 0,
+            "false_episodes": 0,
+            "false_alarm_seconds": 0.0,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": 0.2,
+            "false_per_scored_hour": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "family": "joint refinement",
+      "accepted": false,
+      "parent": {
+        "confidence": 0.5,
+        "enter": 0.12,
+        "confirm": 3,
+        "release_margin": 0.005
+      },
+      "incumbent": {
+        "confidence": 0.5,
+        "enter": 0.12,
+        "confirm": 3,
+        "release_margin": 0.005
+      },
+      "validation": {
+        "clips": 6,
+        "total_frames": 600,
+        "scored_frames": 400,
+        "unlabeled_frames": 200,
+        "unknown_scored_frames": 0,
+        "events": 1,
+        "hits": 1,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 40.0,
+        "median_onset_seconds": 0.2,
+        "false_per_scored_hour": 0.0
+      },
+      "candidates": [
+        {
+          "policy": {
+            "confidence": 0.5,
+            "enter": 0.105,
+            "confirm": 1,
+            "release_margin": 0.005
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 1,
+            "missed": 0,
+            "false_episodes": 3,
+            "false_alarm_seconds": 0.0,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": 0.4,
+            "false_per_scored_hour": 270.0
+          }
+        },
+        {
+          "policy": {
+            "confidence": 0.5,
+            "enter": 0.105,
+            "confirm": 2,
+            "release_margin": 0.005
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 1,
+            "missed": 0,
+            "false_episodes": 3,
+            "false_alarm_seconds": 0.0,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": 1.5,
+            "false_per_scored_hour": 270.0
+          }
+        },
+        {
+          "policy": {
+            "confidence": 0.5,
+            "enter": 0.105,
+            "confirm": 3,
+            "release_margin": 0.005
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 1,
+            "missed": 0,
+            "false_episodes": 2,
+            "false_alarm_seconds": 0.0,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": 2.8,
+            "false_per_scored_hour": 180.0
+          }
+        },
+        {
+          "policy": {
+            "confidence": 0.5,
+            "enter": 0.115,
+            "confirm": 1,
+            "release_margin": 0.005
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 1,
+            "missed": 0,
+            "false_episodes": 2,
+            "false_alarm_seconds": 0.0,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": 0.2,
+            "false_per_scored_hour": 180.0
+          }
+        },
+        {
+          "policy": {
+            "confidence": 0.5,
+            "enter": 0.115,
+            "confirm": 2,
+            "release_margin": 0.005
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 1,
+            "missed": 0,
+            "false_episodes": 1,
+            "false_alarm_seconds": 0.0,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": 0.3,
+            "false_per_scored_hour": 90.0
+          }
+        },
+        {
+          "policy": {
+            "confidence": 0.5,
+            "enter": 0.115,
+            "confirm": 3,
+            "release_margin": 0.005
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 1,
+            "missed": 0,
+            "false_episodes": 1,
+            "false_alarm_seconds": 0.0,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": 0.4,
+            "false_per_scored_hour": 90.0
+          }
+        },
+        {
+          "policy": {
+            "confidence": 0.5,
+            "enter": 0.125,
+            "confirm": 1,
+            "release_margin": 0.005
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 1,
+            "missed": 0,
+            "false_episodes": 17,
+            "false_alarm_seconds": 4.4,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": -0.2,
+            "false_per_scored_hour": 1530.0
+          }
+        },
+        {
+          "policy": {
+            "confidence": 0.5,
+            "enter": 0.125,
+            "confirm": 2,
+            "release_margin": 0.005
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 1,
+            "missed": 0,
+            "false_episodes": 6,
+            "false_alarm_seconds": 1.5,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": -0.1,
+            "false_per_scored_hour": 540.0
+          }
+        },
+        {
+          "policy": {
+            "confidence": 0.5,
+            "enter": 0.125,
+            "confirm": 3,
+            "release_margin": 0.005
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 1,
+            "missed": 0,
+            "false_episodes": 2,
+            "false_alarm_seconds": 0.3,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": 0.0,
+            "false_per_scored_hour": 180.0
+          }
+        },
+        {
+          "policy": {
+            "confidence": 0.5,
+            "enter": 0.135,
+            "confirm": 1,
+            "release_margin": 0.005
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 0,
+            "missed": 1,
+            "false_episodes": 35,
+            "false_alarm_seconds": 12.9,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": null,
+            "false_per_scored_hour": 3150.0
+          }
+        },
+        {
+          "policy": {
+            "confidence": 0.5,
+            "enter": 0.135,
+            "confirm": 2,
+            "release_margin": 0.005
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 0,
+            "missed": 1,
+            "false_episodes": 23,
+            "false_alarm_seconds": 8.1,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": null,
+            "false_per_scored_hour": 2070.0
+          }
+        },
+        {
+          "policy": {
+            "confidence": 0.5,
+            "enter": 0.135,
+            "confirm": 3,
+            "release_margin": 0.005
+          },
+          "metrics": {
+            "clips": 6,
+            "total_frames": 600,
+            "scored_frames": 400,
+            "unlabeled_frames": 200,
+            "unknown_scored_frames": 0,
+            "events": 1,
+            "hits": 0,
+            "missed": 1,
+            "false_episodes": 13,
+            "false_alarm_seconds": 5.2,
+            "scored_seconds": 40.0,
+            "median_onset_seconds": null,
+            "false_per_scored_hour": 1170.0
+          }
+        }
+      ]
+    }
+  ],
+  "selected": {
+    "confidence": 0.5,
+    "enter": 0.12,
+    "confirm": 3,
+    "release_margin": 0.005
+  },
+  "test": {
+    "legacy": {
+      "clips": 20,
+      "total_frames": 2000,
+      "scored_frames": 600,
+      "unlabeled_frames": 1400,
+      "unknown_scored_frames": 0,
+      "events": 6,
+      "hits": 4,
+      "missed": 2,
+      "false_episodes": 22,
+      "false_alarm_seconds": 4.2,
+      "scored_seconds": 60.0,
+      "median_onset_seconds": 0.1,
+      "false_per_scored_hour": 1320.0
+    },
+    "untuned_heatmap": {
+      "clips": 20,
+      "total_frames": 2000,
+      "scored_frames": 600,
+      "unlabeled_frames": 1400,
+      "unknown_scored_frames": 0,
+      "events": 6,
+      "hits": 4,
+      "missed": 2,
+      "false_episodes": 9,
+      "false_alarm_seconds": 0.9,
+      "scored_seconds": 60.0,
+      "median_onset_seconds": 0.05,
+      "false_per_scored_hour": 540.0
+    },
+    "selected": {
+      "clips": 20,
+      "total_frames": 2000,
+      "scored_frames": 600,
+      "unlabeled_frames": 1400,
+      "unknown_scored_frames": 0,
+      "events": 6,
+      "hits": 4,
+      "missed": 2,
+      "false_episodes": 3,
+      "false_alarm_seconds": 0.1,
+      "scored_seconds": 60.0,
+      "median_onset_seconds": 0.25,
+      "false_per_scored_hour": 180.0
+    }
+  },
+  "reference": "marking proximity proxy",
+  "test_by_clip": {
+    "0_Road015_Trim008_frames": {
+      "untuned": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 100,
+        "unlabeled_frames": 0,
+        "unknown_scored_frames": 0,
+        "events": 1,
+        "hits": 1,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 10.0,
+        "median_onset_seconds": 0.0,
+        "false_per_scored_hour": 0.0
+      },
+      "selected": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 100,
+        "unlabeled_frames": 0,
+        "unknown_scored_frames": 0,
+        "events": 1,
+        "hits": 1,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 10.0,
+        "median_onset_seconds": 0.2,
+        "false_per_scored_hour": 0.0
+      }
+    },
+    "0_Road029_Trim001_frames": {
+      "untuned": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 100,
+        "unlabeled_frames": 0,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 10.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": 0.0
+      },
+      "selected": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 100,
+        "unlabeled_frames": 0,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 10.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": 0.0
+      }
+    },
+    "125_Road018_Trim007_frames": {
+      "untuned": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      },
+      "selected": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      }
+    },
+    "1269_Road023_Trim003_frames": {
+      "untuned": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      },
+      "selected": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      }
+    },
+    "12_Road017_Trim005_frames": {
+      "untuned": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      },
+      "selected": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      }
+    },
+    "12_Road018_Trim003_frames": {
+      "untuned": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      },
+      "selected": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      }
+    },
+    "15_Road018_Trim008_frames": {
+      "untuned": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      },
+      "selected": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      }
+    },
+    "1_Road001_Trim006_frames": {
+      "untuned": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      },
+      "selected": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      }
+    },
+    "1_Road010_Trim002_frames": {
+      "untuned": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      },
+      "selected": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      }
+    },
+    "25_Road015_Trim006_frames": {
+      "untuned": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 100,
+        "unlabeled_frames": 0,
+        "unknown_scored_frames": 0,
+        "events": 1,
+        "hits": 1,
+        "missed": 0,
+        "false_episodes": 1,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 10.0,
+        "median_onset_seconds": 0.0,
+        "false_per_scored_hour": 360.0
+      },
+      "selected": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 100,
+        "unlabeled_frames": 0,
+        "unknown_scored_frames": 0,
+        "events": 1,
+        "hits": 1,
+        "missed": 0,
+        "false_episodes": 1,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 10.0,
+        "median_onset_seconds": 0.2,
+        "false_per_scored_hour": 360.0
+      }
+    },
+    "2_Road017_Trim004_frames": {
+      "untuned": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      },
+      "selected": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      }
+    },
+    "2_Road036_Trim003_frames": {
+      "untuned": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 100,
+        "unlabeled_frames": 0,
+        "unknown_scored_frames": 0,
+        "events": 2,
+        "hits": 2,
+        "missed": 0,
+        "false_episodes": 2,
+        "false_alarm_seconds": 0.1,
+        "scored_seconds": 10.0,
+        "median_onset_seconds": 0.2,
+        "false_per_scored_hour": 720.0
+      },
+      "selected": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 100,
+        "unlabeled_frames": 0,
+        "unknown_scored_frames": 0,
+        "events": 2,
+        "hits": 2,
+        "missed": 0,
+        "false_episodes": 2,
+        "false_alarm_seconds": 0.1,
+        "scored_seconds": 10.0,
+        "median_onset_seconds": 0.4,
+        "false_per_scored_hour": 720.0
+      }
+    },
+    "3_Road017_Trim009_frames": {
+      "untuned": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      },
+      "selected": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      }
+    },
+    "4_Road026_Trim001_frames": {
+      "untuned": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      },
+      "selected": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      }
+    },
+    "4_Road027_Trim005_frames": {
+      "untuned": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      },
+      "selected": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      }
+    },
+    "5_Road001_Trim008_frames": {
+      "untuned": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      },
+      "selected": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      }
+    },
+    "6_Road024_Trim001_frames": {
+      "untuned": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      },
+      "selected": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      }
+    },
+    "7_Road005_Trim001_frames": {
+      "untuned": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 100,
+        "unlabeled_frames": 0,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 10.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": 0.0
+      },
+      "selected": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 100,
+        "unlabeled_frames": 0,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 10.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": 0.0
+      }
+    },
+    "8_Road033_Trim005_frames": {
+      "untuned": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 100,
+        "unlabeled_frames": 0,
+        "unknown_scored_frames": 0,
+        "events": 2,
+        "hits": 0,
+        "missed": 2,
+        "false_episodes": 6,
+        "false_alarm_seconds": 0.8,
+        "scored_seconds": 10.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": 2160.0
+      },
+      "selected": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 100,
+        "unlabeled_frames": 0,
+        "unknown_scored_frames": 0,
+        "events": 2,
+        "hits": 0,
+        "missed": 2,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 10.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": 0.0
+      }
+    },
+    "9_Road028_Trim005_frames": {
+      "untuned": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      },
+      "selected": {
+        "clips": 1,
+        "total_frames": 100,
+        "scored_frames": 0,
+        "unlabeled_frames": 100,
+        "unknown_scored_frames": 0,
+        "events": 0,
+        "hits": 0,
+        "missed": 0,
+        "false_episodes": 0,
+        "false_alarm_seconds": 0.0,
+        "scored_seconds": 0.0,
+        "median_onset_seconds": null,
+        "false_per_scored_hour": null
+      }
+    }
+  }
+}

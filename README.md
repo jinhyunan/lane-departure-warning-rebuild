@@ -32,6 +32,12 @@ identify where its assumptions fail, then modernize one design decision at a tim
 The modern track now starts with a data/profile/evaluation contract so improvements are measured
 against explicit input assumptions rather than only judged by visual overlays.
 
+## Warning-event replay and films
+
+A five-round replay study reduced unmatched marking-proximity alerts from **9 to 3** on 60 scorable seconds of held-out driving. Both policies matched 4 of 6 reference events. Median onset delay increased from 0.05 to 0.25 seconds. These references measure camera-image proximity to lane markings. Real departure and driver-intent labels remain open.
+
+[Interactive project page and English/Korean films](https://jinhyun-an.dev/ldw/#warning-replay) · [Harness, sample definition and per-clip evidence](modern_rebuild/data/experiments/warning_replay/README.md) · [English film](docs/portfolio/warning-replay/warning-en.mp4) · [한국어 영상](docs/portfolio/warning-replay/warning-ko.mp4)
+
 ## Imported Source
 
 - Original PDF: `source/2026-04-22_lane_departure_warning_algorithm_final.pdf`
