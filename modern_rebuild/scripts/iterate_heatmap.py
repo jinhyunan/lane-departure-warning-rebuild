@@ -15,7 +15,7 @@ from ldw_modern.lane_heatmap import LaneHeatmap
 
 RUNS = Path("data/experiments/heatmap_five")
 BASE = Path("data/models/lane_heatmap.pt")
-RECIPES = ["low-rate", "unsupported-peaks"]
+RECIPES = ["low-rate", "unsupported-peaks", "photometric"]
 
 
 def sha(path):
@@ -26,6 +26,12 @@ def fit_epoch(model, opt, x, y, recipe, epoch):
     model.train()
     for ids in torch.randperm(len(y)).split(48):
         batch, gold = augment(x[ids], y[ids])
+        if recipe == "photometric":
+            # Per-image exposure perturbations on grayscale bands only.
+            gain = torch.rand(len(batch), 1, 1, 1) * 0.55 + 0.75
+            bias = torch.rand(len(batch), 1, 1, 1) * 30 - 15
+            batch = batch.clone()
+            batch[:, :9] = (batch[:, :9].float() * gain + bias).clamp(0, 255).byte()
         batch, gold = batch.to(DEVICE), gold.to(DEVICE)
         logits = model(batch)
         loss = loss_for(logits, gold)
