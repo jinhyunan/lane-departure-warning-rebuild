@@ -11,6 +11,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.optional-dependencies]
+warning-audit = ["pyarrow>=15", "shapely>=2,<3", "requests>=2.32,<3"]
 datasets = ["Pillow>=10", "remotezip>=0.12,<1", "requests>=2.32,<3"]
 cnn = ["torch>=2.5,<3"]
 front-camera = ["torch>=2.5,<3", "torchvision>=0.20,<1"]

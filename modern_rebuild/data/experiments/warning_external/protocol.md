@@ -1,0 +1,15 @@
+# Frozen external warning audit
+
+Use all 150 logs in the public Argoverse 2 Sensor validation split. Neither these images nor these references were used to fit the lane model or choose the warning rule. Keep the exact round-three weights and the previously selected policy. Compare both policies on the same camera frames. Do not tune on this audit.
+
+Take the nearest ring-front-center JPEG within 20 ms of a 10 Hz tick anchored at the first camera timestamp. Use the fixed, vertically centered 16:9 window spanning the image width on the portrait camera. Resize to the native 192×128 model input. Reset policy state at log boundaries and gaps over 150 ms.
+
+Independent reference: locate the ego pose in its HD-map vehicle lane. Require horizontal speed ≥2 m/s, nearest pose within 20 ms, one unambiguous lane polygon, no intersection, and plausible local heading (within 45 degrees) and height (within 2 m of the nearest boundary vertices). A proximity event is a run with a painted lane boundary within 0.90 m horizontally of the ego pose origin. A negative sample requires both marked sides farther than 0.90 m. Other observations are unknown. This is a metric-distance proxy. It is distinct from the original 0.12-image-width reference and does not label driver intent.
+
+Primary false-alarm endpoint: count new alert onsets with consecutive known-negative references and an observed inactive→active transition. Show the negative exposure in seconds and hours. Additionally report the common one-to-one episode matcher, unmatched/retriggered episodes, negative active time, detected and missed proximity events, median delay, abstention and city/log breakdowns. Do not count an alert already active at the start of an unobserved interval as a verified new onset. Report both policies, including any regressions. The unit of exposure is a sampled 0.1 s bin.
+
+Before inspecting any AV2 policy scores, extend the audit to all official Sensor splits (150 validation, 700 training, 150 test logs). These names refer to AV2's benchmark partitions; the project has never trained or tuned on any of them. Publish the validation cohort separately and the combined external study. For the two additional partitions, skip images strictly after the final scorable frame because they cannot affect any evaluated causal state. Logs with no eligible references remain in the denominator of sampled time. Summarize across all logs, including exclusions.
+
+Hash each scoreable camera input after the fixed preprocessing. In combined reporting retain only the first occurrence of identical pixels (val, train, test order; sorted log and frame). Duplicate frames still update the causal model state; their reference samples become unknown for scoring.
+
+As a secondary crossing check, count physical ego-pose lane reassignment between reciprocally marked lateral neighbors, with three successive observations in each lane and at most 150 ms between adjacent samples. Require mapped proximity immediately before and after the transition. Report how often the warning is active at the first sample in the new lane. Lane-change intent remains unobserved.
