@@ -1,0 +1,77 @@
+{
+  "round": 2,
+  "recipe": "unsupported-peaks",
+  "parent": "data/experiments/heatmap_five/1.pt",
+  "parent_sha256": "6663583c37c89f207a4bb2404c51e8560e50b6dc0f69c1e6de94d6e14a8d8070",
+  "train_manifest": "da4ec531712b99e285fb844e22c9604e206f512f4aff151b37cd9e7493c22f4f",
+  "validation_manifest": "78d367972b6818d1b737919f32d4f7afc5f9db9ceef493f43874aac365387a49",
+  "baseline_threshold": 0.43,
+  "baseline": {
+    "hits": 7946,
+    "wrong_location": 469,
+    "without_reference": 684,
+    "missed": 565,
+    "precision": 0.8732827783272887,
+    "recall": 0.8848552338530067,
+    "f1": 0.8790309198517617
+  },
+  "candidate": {
+    "epoch": 1,
+    "threshold": 0.42,
+    "hits": 7947,
+    "wrong_location": 461,
+    "without_reference": 697,
+    "missed": 572,
+    "precision": 0.8728171334431631,
+    "recall": 0.8849665924276169,
+    "f1": 0.8788498755875035
+  },
+  "accepted": false,
+  "threshold": 0.43,
+  "trials": [
+    {
+      "epoch": 1,
+      "threshold": 0.42,
+      "hits": 7947,
+      "wrong_location": 461,
+      "without_reference": 697,
+      "missed": 572,
+      "precision": 0.8728171334431631,
+      "recall": 0.8849665924276169,
+      "f1": 0.8788498755875035
+    },
+    {
+      "epoch": 2,
+      "threshold": 0.43,
+      "hits": 7948,
+      "wrong_location": 540,
+      "without_reference": 1238,
+      "missed": 492,
+      "precision": 0.8171910343409418,
+      "recall": 0.8850779510022272,
+      "f1": 0.8497808189885598
+    },
+    {
+      "epoch": 3,
+      "threshold": 0.44,
+      "hits": 7952,
+      "wrong_location": 558,
+      "without_reference": 1197,
+      "missed": 470,
+      "precision": 0.8192026372720717,
+      "recall": 0.8855233853006681,
+      "f1": 0.8510729384063788
+    },
+    {
+      "epoch": 4,
+      "threshold": 0.36,
+      "hits": 7958,
+      "wrong_location": 430,
+      "without_reference": 1397,
+      "missed": 592,
+      "precision": 0.8132856412876852,
+      "recall": 0.8861915367483296,
+      "f1": 0.8481747934985345
+    }
+  ]
+}

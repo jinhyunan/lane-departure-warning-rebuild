@@ -15,7 +15,7 @@ from ldw_modern.lane_heatmap import LaneHeatmap
 
 RUNS = Path("data/experiments/heatmap_five")
 BASE = Path("data/models/lane_heatmap.pt")
-RECIPES = ["low-rate"]
+RECIPES = ["low-rate", "unsupported-peaks"]
 
 
 def sha(path):
@@ -27,7 +27,13 @@ def fit_epoch(model, opt, x, y, recipe, epoch):
     for ids in torch.randperm(len(y)).split(48):
         batch, gold = augment(x[ids], y[ids])
         batch, gold = batch.to(DEVICE), gold.to(DEVICE)
-        loss = loss_for(model(batch), gold)
+        logits = model(batch)
+        loss = loss_for(logits, gold)
+        if recipe == "unsupported-peaks":
+            # Penalize confident reports at anchors lacking a reference.
+            missing = gold < 0
+            present = 1 - logits.softmax(-1)[..., -1]
+            loss = loss + 0.15 * (present.square() * missing).sum() / missing.sum().clamp_min(1)
         opt.zero_grad()
         loss.backward()
         opt.step()
